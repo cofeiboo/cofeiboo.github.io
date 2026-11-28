@@ -279,13 +279,13 @@ $('tbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)r
 
 let kLimit=200;
 function renderKnown(){
-  const all=V.filter(v=>known.has(v.w));
+  const ord=[...known];const all=V.filter(v=>known.has(v.w)).sort((a,b)=>ord.indexOf(a.w)-ord.indexOf(b.w));
   $('kSum').textContent=`Bạn đã thuộc ${all.length.toLocaleString('vi-VN')} / ${V.length.toLocaleString('vi-VN')} từ (${V.length?Math.round(all.length*100/V.length):0}%).`;
   $('kBars').innerHTML=GROUPS.map(g=>{const t=V.filter(v=>v.g===g).length,k=all.filter(v=>v.g===g).length;return `<div class="kb"><span>${esc(g)}</span><div class="tr"><i style="width:${t?k*100/t:0}%"></i></div><span>${k}/${t}</span></div>`}).join('');
   const s=$('kSearch').value.trim().toLowerCase();
-  const rows=all.filter(v=>inTopic(v)&&(!s||v.w.toLowerCase().includes(s)||v.vi.toLowerCase().includes(s)));
-  $('kBody').innerHTML=rows.slice(0,kLimit).map(v=>`<tr><td class="w">${esc(v.w)}</td><td>${esc(v.p)}</td><td>${esc(v.vi)}</td><td>${esc(v.t)}</td><td><button class="btn unk" data-u="${esc(v.w)}">Bỏ thuộc</button></td></tr>`).join('')||`<tr><td colspan="5">${all.length?'Không có từ đã thuộc nào khớp với chủ đề hoặc ô tìm kiếm.':'Chưa có từ nào. Hãy bấm “Đã thuộc ✓” khi học thẻ từ vựng.'}</td></tr>`;
-  $('kNote').textContent=`Đang hiện ${Math.min(kLimit,rows.length)} / ${rows.length} từ đã thuộc · ${group}${sub?' › '+sub:''}`;
+  const rows=all.filter(v=>!s||v.w.toLowerCase().includes(s)||v.vi.toLowerCase().includes(s)).reverse();
+  $('kBody').innerHTML=rows.slice(0,kLimit).map(v=>`<tr><td class="w">${esc(v.w)}</td><td>${esc(v.p)}</td><td>${esc(v.vi)}</td><td>${esc(v.t)}</td><td><button class="btn unk" data-u="${esc(v.w)}">Bỏ thuộc</button></td></tr>`).join('')||`<tr><td colspan="5">${all.length?'Không có từ đã thuộc nào khớp với ô tìm kiếm.':'Chưa có từ nào. Hãy bấm “Đã thuộc ✓” khi học thẻ từ vựng.'}</td></tr>`;
+  $('kNote').textContent=`Đang hiện ${Math.min(kLimit,rows.length)} / ${rows.length} từ đã thuộc · tất cả chủ đề`;
   $('kMore').hidden=rows.length<=kLimit;
 }
 $('kSearch').addEventListener('input',()=>{kLimit=200;renderKnown()});

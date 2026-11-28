@@ -84,6 +84,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 .ipa{color:var(--soft);margin-top:6px;font-size:15px}.ipa b{color:var(--grn)}
 .meta{font-size:14px;color:var(--soft);max-width:52ch;margin:8px 0 0}.meta b{color:var(--ink)}
 .face.back{align-content:start;overflow:auto;padding-top:70px}
+.kb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}.kb .tr{height:10px;background:var(--chip);border-radius:9px;overflow:hidden}.kb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn))}.kb span:last-child{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.unk{min-height:36px;padding:4px 12px;font-size:14px}
 .note{font-size:14px;color:var(--soft);text-align:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.flip,.bar i{transition:none}}
@@ -110,10 +112,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <button class="tab" role="tab" data-v="ngu-phap">Ngữ pháp Part 5</button>
     <button class="tab" role="tab" data-v="viet">Viết từ</button>
     <button class="tab" role="tab" data-v="danh-sach">Danh sách từ</button>
+    <button class="tab" role="tab" data-v="da-thuoc">Từ đã thuộc</button>
   </div>
 
   <section id="v-the" class="stage">
-    <div class="row"><label class="count"><input type="checkbox" id="onlyNew"> Chỉ ôn từ chưa thuộc</label></div>
+    <div class="row"><label class="count" for="mode">Ôn:</label><select id="mode" style="width:auto"><option value="all">Tất cả từ</option><option value="new">Chỉ từ chưa thuộc</option><option value="known">Chỉ từ đã thuộc</option></select></div>
     <div class="count" id="fcCount"></div>
     <div id="fcBox" style="width:100%;display:grid;justify-items:center"></div>
     <div class="row" id="fcBtns">
@@ -136,6 +139,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="listtools"><input type="search" id="search" placeholder="Tìm từ tiếng Anh, nghĩa hoặc từ đồng nghĩa…" aria-label="Tìm từ"></div>
     <div class="tablebox"><table class="stack"><thead><tr><th>Từ</th><th>Loại</th><th>Phát âm</th><th>Nghĩa</th><th>Đồng nghĩa</th><th>Ví dụ</th><th>Thuộc</th></tr></thead><tbody id="tbody"></tbody></table></div>
     <p class="note" id="listNote"></p><button class="btn" id="more" hidden>Xem thêm 200 từ</button>
+  </section>
+  <section id="v-da-thuoc" class="stage" hidden>
+    <div class="icard" style="padding-top:24px"><h2 style="margin:0 0 6px">Từ đã thuộc</h2><p class="hint" style="margin:0 0 14px" id="kSum"></p><div id="kBars"></div></div>
+    <div class="listtools"><input type="search" id="kSearch" placeholder="Tìm trong các từ đã thuộc…" aria-label="Tìm từ đã thuộc"></div>
+    <div class="row"><button class="btn red" id="kReview">Ôn lại các từ đã thuộc</button></div>
+    <div class="tablebox"><table class="stack"><thead><tr><th>Từ</th><th>Loại</th><th>Nghĩa</th><th>Chủ đề</th><th>Bỏ thuộc</th></tr></thead><tbody id="kBody"></tbody></table></div>
+    <p class="note" id="kNote"></p><button class="btn" id="kMore" hidden>Xem thêm 200 từ</button>
   </section>
 </main>
 
@@ -176,8 +186,8 @@ let V=[],GROUPS=[],known=new Set(store.get('cofeiboo-known',[])),best=store.get(
 let group=store.get('cofeiboo-group','Tất cả'),sub=store.get('cofeiboo-sub','');
 let order=[],idx=0,flipped=false,view='the',listLimit=200;
 const inTopic=v=>(group==='Tất cả'||v.g===group)&&(!sub||v.t===sub);
-function deck(){return order.map(i=>V[i]).filter(v=>inTopic(v)&&(!$('onlyNew').checked||!known.has(v.w)))}
-function saveKnown(){store.set('cofeiboo-known',[...known]);stats()}
+function deck(){const m=$('mode').value;return order.map(i=>V[i]).filter(v=>inTopic(v)&&(m==='all'||(m==='new'?!known.has(v.w):known.has(v.w))))}
+function saveKnown(){store.set('cofeiboo-known',[...known]);stats();if(view==='da-thuoc')renderKnown()}
 function stats(){$('sKnown').textContent=known.size.toLocaleString('vi-VN')+'/'+V.length.toLocaleString('vi-VN');$('sBest').textContent=best==null?'–':best+'/10';$('sStreak').textContent=streak}
 
 function chips(){
@@ -187,14 +197,14 @@ function chips(){
   if(sub&&!subs.includes(sub))sub='';
   $('sub').innerHTML=`<option value="">Tất cả chủ đề nhỏ</option>`+subs.map(t=>`<option ${t===sub?'selected':''} value="${esc(t)}">${esc(t)}</option>`).join('');
 }
-function refresh(){store.set('cofeiboo-group',group);store.set('cofeiboo-sub',sub);idx=0;flipped=false;listLimit=200;renderFC();renderList();if(view==='viet')newWord()}
+function refresh(){store.set('cofeiboo-group',group);store.set('cofeiboo-sub',sub);idx=0;flipped=false;listLimit=200;renderFC();renderList();if(view==='viet')newWord();if(view==='da-thuoc')renderKnown()}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;group=b.dataset.t;sub='';chips();refresh()});
 $('sub').addEventListener('change',()=>{sub=$('sub').value;refresh()});
 
 function renderFC(){
   const d=deck();const box=$('fcBox');
   ['prev','next','flipB','knowB'].forEach(id=>$(id).disabled=!d.length);
-  if(!d.length){$('fcCount').textContent='';box.innerHTML=`<div class="empty"><h2>Bạn đã thuộc hết từ ở mục này 🎉</h2><p>Bỏ chọn “Chỉ ôn từ chưa thuộc” để ôn lại, hoặc chọn chủ đề khác.</p></div>`;return}
+  if(!d.length){$('fcCount').textContent='';box.innerHTML=$('mode').value==='known'?`<div class="empty"><h2>Chưa có từ nào đã thuộc ở mục này</h2><p>Bấm “Đã thuộc ✓” trên thẻ để đánh dấu từ bạn đã nhớ.</p></div>`:`<div class="empty"><h2>Bạn đã thuộc hết từ ở mục này 🎉</h2><p>Chọn “Tất cả từ” để ôn lại, hoặc chọn chủ đề khác.</p></div>`;return}
   if(idx>=d.length)idx=0;const v=d[idx],k=known.has(v.w);
   $('fcCount').textContent=`Thẻ ${idx+1} / ${d.length}`;
   $('knowB').textContent=k?'Bỏ đánh dấu thuộc':'Đã thuộc ✓';
@@ -214,10 +224,10 @@ function renderFC(){
 function flip(){flipped=!flipped;const f=document.querySelector('.flip');if(f)f.classList.toggle('on',flipped)}
 function move(n){const d=deck();if(!d.length)return;idx=(idx+n+d.length)%d.length;flipped=false;renderFC()}
 function toggleKnown(){const d=deck();if(!d.length)return;const v=d[idx];known.has(v.w)?known.delete(v.w):known.add(v.w);saveKnown();
-  if(!$('onlyNew').checked)move(1);else{flipped=false;renderFC()}}
+  if($('mode').value==='all')move(1);else{flipped=false;renderFC()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('flipB').onclick=flip;$('knowB').onclick=toggleKnown;
 $('shuf').onclick=()=>{order=shuffle(order);idx=0;flipped=false;renderFC()};
-$('onlyNew').onchange=()=>{idx=0;flipped=false;renderFC()};
+$('mode').onchange=()=>{store.set('cofeiboo-mode',$('mode').value);idx=0;flipped=false;renderFC()};
 
 let qz=null;
 function startQuiz(){qz={list:shuffle(Q.map((_,i)=>i)).slice(0,10),n:0,score:0,done:false};renderQuiz()}
@@ -265,13 +275,29 @@ function renderList(){
 $('more').onclick=()=>{listLimit+=200;renderList()};
 $('search').addEventListener('input',()=>{listLimit=200;renderList()});
 $('tbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)return;e.target.checked?known.add(k):known.delete(k);saveKnown();renderFC()});
+{const m=store.get('cofeiboo-mode','all');if(['all','new','known'].includes(m))$('mode').value=m}
 
-const VIEWS=['the','ngu-phap','viet','danh-sach'];
+let kLimit=200;
+function renderKnown(){
+  const all=V.filter(v=>known.has(v.w));
+  $('kSum').textContent=`Bạn đã thuộc ${all.length.toLocaleString('vi-VN')} / ${V.length.toLocaleString('vi-VN')} từ (${V.length?Math.round(all.length*100/V.length):0}%).`;
+  $('kBars').innerHTML=GROUPS.map(g=>{const t=V.filter(v=>v.g===g).length,k=all.filter(v=>v.g===g).length;return `<div class="kb"><span>${esc(g)}</span><div class="tr"><i style="width:${t?k*100/t:0}%"></i></div><span>${k}/${t}</span></div>`}).join('');
+  const s=$('kSearch').value.trim().toLowerCase();
+  const rows=all.filter(v=>inTopic(v)&&(!s||v.w.toLowerCase().includes(s)||v.vi.toLowerCase().includes(s)));
+  $('kBody').innerHTML=rows.slice(0,kLimit).map(v=>`<tr><td class="w">${esc(v.w)}</td><td>${esc(v.p)}</td><td>${esc(v.vi)}</td><td>${esc(v.t)}</td><td><button class="btn unk" data-u="${esc(v.w)}">Bỏ thuộc</button></td></tr>`).join('')||`<tr><td colspan="5">${all.length?'Không có từ đã thuộc nào khớp với chủ đề hoặc ô tìm kiếm.':'Chưa có từ nào. Hãy bấm “Đã thuộc ✓” khi học thẻ từ vựng.'}</td></tr>`;
+  $('kNote').textContent=`Đang hiện ${Math.min(kLimit,rows.length)} / ${rows.length} từ đã thuộc · ${group}${sub?' › '+sub:''}`;
+  $('kMore').hidden=rows.length<=kLimit;
+}
+$('kSearch').addEventListener('input',()=>{kLimit=200;renderKnown()});
+$('kMore').onclick=()=>{kLimit+=200;renderKnown()};
+$('kBody').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;known.delete(b.dataset.u);saveKnown();renderFC();renderList()});
+$('kReview').onclick=()=>{$('mode').value='known';store.set('cofeiboo-mode','known');idx=0;flipped=false;renderFC();show('the')};
+const VIEWS=['the','ngu-phap','viet','danh-sach','da-thuoc'];
 function show(v){if(!VIEWS.includes(v))v='the';view=v;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
   if(!V.length)return;
-  if(v==='ngu-phap'&&(!qz||qz.done))renderQuiz();if(v==='viet')newWord();if(v==='danh-sach')renderList()}
+  if(v==='ngu-phap'&&(!qz||qz.done))renderQuiz();if(v==='viet')newWord();if(v==='danh-sach')renderList();if(v==='da-thuoc'){kLimit=200;renderKnown()}}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;show(t.dataset.v)});
 document.addEventListener('keydown',e=>{if(view!=='the'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key.toLowerCase()==='k')toggleKnown()});

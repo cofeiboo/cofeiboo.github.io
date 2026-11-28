@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CofeBoo – Ôn từ vựng và ngữ pháp TOEIC miễn phí</title>
+<meta name="description" content="CofeBoo – ôn thi TOEIC miễn phí: 247 từ vựng theo chủ đề có phát âm, luyện ngữ pháp Part 5 có giải thích tiếng Việt, luyện viết từ. Phù hợp mục tiêu TOEIC 600+.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, fresh, focused — a cosy study café
+   IDEA: ruled index cards on a cool mint table under a deep-blue café awning
+   PICTURE: the big flip card, green header rule and blue ruled lines
+   COLOUR and TYPE: royal blue band, mint ground, leaf-green accent; Baloo 2 + Be Vietnam Pro
+   LAYOUT: blue header with logo and progress, topic chips, tabs, working card centred */
+:root{color-scheme:light dark;
+--bg:light-dark(#e2f5ea,#0a1524);--pad:light-dark(#1d4ed8,#0f2a66);
+--card:light-dark(#ffffff,#12233b);--ink:light-dark(#0f1e33,#e8f0ff);--soft:light-dark(#4b5d78,#9fb2cf);
+--line:light-dark(#c3d8f7,#28406a);--red:light-dark(#dc2626,#f87171);--ok:light-dark(#15803d,#4ade80);
+--grn:light-dark(#16a34a,#22c55e);--blue:light-dark(#2563eb,#6b9bff);
+--chip:light-dark(#cdebdb,#18314f);--shadow:light-dark(rgba(29,78,216,.18),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.word,.vi,.big,.stat b{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+header{background:var(--pad);background-image:radial-gradient(circle at 85% -40%,color-mix(in srgb,var(--grn) 55%,transparent),transparent 55%);color:#fff;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(36px,6vw,52px);margin:0;font-weight:800;letter-spacing:-.5px}.brand{display:flex;gap:14px;align-items:center}.brand svg{width:clamp(52px,7vw,68px);height:auto;flex:none}
+header p{margin:4px 0 0;color:#dbe7ff}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;box-shadow:0 3px 0 var(--shadow)}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--blue)}.stat span{font-size:14px;color:var(--soft)}
+.wrap{max-width:1000px;margin:0 auto}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{margin-top:14px;border-bottom:2px solid var(--shadow);padding-bottom:12px}
+button,select,input{font:inherit;color:inherit}
+.chip,.tab,.btn{min-height:44px;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--chip)}
+.tab{border-radius:10px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--grn);color:#fff}.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.btn{background:var(--card);box-shadow:0 3px 0 var(--shadow);font-weight:700}
+.btn.red{background:var(--grn);color:#fff}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stage{display:grid;justify-items:center;gap:18px;padding-top:24px}
+.count{font-weight:700;color:var(--ink)}
+.scene{width:min(600px,100%);height:340px;perspective:1400px;cursor:pointer}
+.flip{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on{transform:rotateY(180deg)}
+.face,.icard{background:var(--card);border-radius:8px;box-shadow:0 2px 0 var(--shadow),0 18px 36px -14px var(--shadow);
+background-image:linear-gradient(var(--card) 62px,transparent 62px),linear-gradient(transparent 59px,var(--grn) 59px,var(--grn) 62px,transparent 62px),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);
+padding:72px clamp(18px,4vw,36px) 24px}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:grid;align-content:center;justify-items:center;text-align:center}
+.back{transform:rotateY(180deg)}
+.tag{position:absolute;top:18px;left:20px;font-size:14px;color:var(--soft)}
+.known-badge{position:absolute;top:16px;right:18px;font-size:14px;font-weight:700;color:var(--ok)}
+.word{font-size:clamp(36px,7vw,52px);font-weight:800;margin:0;overflow-wrap:anywhere}
+.pos{color:var(--blue);font-weight:700;margin-top:8px}
+.vi{font-size:clamp(26px,4vw,34px);font-weight:800;line-height:1.2;margin:0 0 14px;color:var(--blue)}
+.ex{font-style:italic;max-width:46ch}
+.hint{font-size:14px;color:var(--soft);margin-top:14px}
+.speak{color:var(--blue);margin-top:14px;min-height:44px;border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.empty{background:var(--card);padding:28px;border-radius:8px;text-align:center;max-width:520px}
+.icard{width:min(680px,100%);position:relative}
+.q{font-size:clamp(18px,2.6vw,21px);margin:0 0 18px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.exp{margin-top:16px;padding:12px 14px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+.exp.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.bar{height:10px;background:var(--chip);border-radius:9px;overflow:hidden;width:min(680px,100%)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn));transition:width .3s}
+.big{font-size:clamp(52px,9vw,76px);font-weight:800;line-height:1;color:var(--grn);margin:6px 0}
+input[type=text],input[type=search],select{min-height:48px;font-size:16px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);width:100%}
+.listtools{display:flex;gap:10px;flex-wrap:wrap;width:100%}.listtools>*{flex:1 1 220px}
+.tablebox{width:100%;background:var(--card);border-radius:8px;padding:6px 12px;box-shadow:0 3px 0 var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--blue)}
+td.w{font-weight:700}td.x{font-style:italic;color:var(--soft)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
+.note{font-size:14px;color:var(--soft);text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.flip,.bar i{transition:none}}
+@media(max-width:600px){.scene{height:360px}header{align-items:start}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:700;font-style:normal;color:var(--ink)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h36v14a16 16 0 0 1-16 16h-4A16 16 0 0 1 10 40z" fill="#fff"/><path d="M46 30h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="5"/><path d="M10 26h36v6H10z" fill="#bfe8cf"/><path d="M30 20c-8-2-10-10-6-16 8 2 10 9 6 16z" fill="#22c55e"/><path d="M30 20c2-6 6-9 12-10-1 7-5 10-12 10z" fill="#4ade80"/><circle cx="22" cy="40" r="2.6" fill="#1d4ed8"/><circle cx="34" cy="40" r="2.6" fill="#1d4ed8"/><path d="M25 46q3 3 6 0" stroke="#1d4ed8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><h1>CofeBoo</h1><p>Ôn TOEIC mỗi ngày một ít — từ vựng, ngữ pháp Part 5, mục tiêu 600+.</p></div></div>
+  <div class="stats">
+    <div class="stat"><b id="sKnown">0</b><span>từ đã thuộc</span></div>
+    <div class="stat"><b id="sBest">–</b><span>điểm Part 5 tốt nhất</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>chuỗi viết đúng</span></div>
+  </div>
+</header>
+
+<main class="band wrap">
+  <div class="chips" id="chips" aria-label="Chủ đề"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="the">Thẻ từ vựng</button>
+    <button class="tab" role="tab" data-v="ngu-phap">Ngữ pháp Part 5</button>
+    <button class="tab" role="tab" data-v="viet">Viết từ</button>
+    <button class="tab" role="tab" data-v="danh-sach">Danh sách từ</button>
+  </div>
+
+  <section id="v-the" class="stage">
+    <div class="row"><label class="count"><input type="checkbox" id="onlyNew"> Chỉ ôn từ chưa thuộc</label></div>
+    <div class="count" id="fcCount"></div>
+    <div id="fcBox" style="width:100%;display:grid;justify-items:center"></div>
+    <div class="row" id="fcBtns">
+      <button class="btn" id="prev">← Trước</button>
+      <button class="btn" id="flipB">Lật thẻ</button>
+      <button class="btn" id="next">Sau →</button>
+    </div>
+    <div class="row">
+      <button class="btn red" id="knowB">Đã thuộc ✓</button>
+      <button class="btn" id="shuf">Xáo trộn</button>
+    </div>
+    <p class="note">Phím tắt: Space lật thẻ · ← → chuyển thẻ · K đánh dấu đã thuộc</p>
+  </section>
+
+  <section id="v-ngu-phap" class="stage" hidden></section>
+
+  <section id="v-viet" class="stage" hidden></section>
+
+  <section id="v-danh-sach" class="stage" hidden>
+    <div class="listtools"><input type="search" id="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…" aria-label="Tìm từ"></div>
+    <div class="tablebox"><table class="stack"><thead><tr><th>Từ</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th><th>Thuộc</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="note" id="listNote"></p>
+  </section>
+</main>
+
+<script>
+{
+const RAW=`Văn phòng|agenda|n|chương trình cuộc họp|Please review the agenda before the meeting.
+Văn phòng|deadline|n|hạn chót|The deadline for the report is next Monday.
+Văn phòng|supervisor|n|người giám sát, cấp trên|Ask your supervisor to approve the request.
+Văn phòng|colleague|n|đồng nghiệp|She discussed the plan with her colleagues.
+Văn phòng|memo|n|bản ghi nhớ nội bộ|A memo was sent to all staff.
+Văn phòng|stationery|n|văn phòng phẩm|We need to order more stationery.
+Văn phòng|postpone|v|hoãn lại|The meeting has been postponed until Friday.
+Văn phòng|attend|v|tham dự|All managers must attend the workshop.
+Văn phòng|submit|v|nộp, trình|Please submit your timesheet by 5 p.m.
+Văn phòng|reschedule|v|dời lịch|Can we reschedule the call for tomorrow?
+Văn phòng|extension|n|số máy lẻ; sự gia hạn|You can reach me at extension 214.
+Kinh doanh|revenue|n|doanh thu|Revenue rose by 8% last quarter.
+Kinh doanh|invoice|n|hóa đơn|The invoice must be paid within 30 days.
+Kinh doanh|budget|n|ngân sách|The project is still within budget.
+Kinh doanh|profit|n|lợi nhuận|The company made a large profit this year.
+Kinh doanh|merger|n|sự sáp nhập|The merger will create the largest bank in the region.
+Kinh doanh|negotiate|v|đàm phán|They negotiated a lower price with the supplier.
+Kinh doanh|contract|n|hợp đồng|Both parties signed the contract.
+Kinh doanh|estimate|n, v|ước tính; bản báo giá|Could you send us a cost estimate?
+Kinh doanh|expense|n|chi phí|Travel expenses will be reimbursed.
+Kinh doanh|reimburse|v|hoàn trả tiền|The company will reimburse your hotel costs.
+Kinh doanh|shareholder|n|cổ đông|The shareholders approved the plan.
+Kinh doanh|competitor|n|đối thủ cạnh tranh|Our main competitor lowered its prices.
+Kinh doanh|acquire|v|mua lại, thâu tóm|The firm acquired a small software company.
+Nhân sự|applicant|n|người nộp đơn|Over 200 applicants applied for the job.
+Nhân sự|qualification|n|bằng cấp, trình độ|What qualifications are required for this position?
+Nhân sự|recruit|v|tuyển dụng|We plan to recruit ten new engineers.
+Nhân sự|promote|v|thăng chức; quảng bá|He was promoted to sales manager.
+Nhân sự|retire|v|nghỉ hưu|Mr. Lee will retire at the end of the year.
+Nhân sự|benefits|n|phúc lợi|The job offers excellent benefits.
+Nhân sự|payroll|n|bảng lương|Payroll is processed on the 25th of each month.
+Nhân sự|orientation|n|buổi định hướng cho nhân viên mới|New employees attend an orientation on their first day.
+Nhân sự|candidate|n|ứng viên|The candidate has strong communication skills.
+Nhân sự|resign|v|từ chức, nghỉ việc|She resigned to start her own business.
+Nhân sự|evaluation|n|sự đánh giá|Performance evaluations take place twice a year.
+Du lịch|itinerary|n|lịch trình chuyến đi|Your itinerary has been emailed to you.
+Du lịch|reservation|n|sự đặt chỗ|I'd like to make a reservation for two nights.
+Du lịch|boarding pass|n|thẻ lên máy bay|Please show your boarding pass at the gate.
+Du lịch|departure|n|sự khởi hành|The departure time has changed to 9:40.
+Du lịch|accommodation|n|chỗ ở|Accommodation is included in the price.
+Du lịch|luggage|n|hành lý|Each passenger may bring one piece of luggage.
+Du lịch|delay|n, v|sự chậm trễ; trì hoãn|The flight was delayed due to bad weather.
+Du lịch|destination|n|điểm đến|Da Nang is a popular destination.
+Du lịch|fare|n|giá vé|Bus fares will increase next month.
+Du lịch|complimentary|adj|miễn phí (tặng kèm)|Guests receive a complimentary breakfast.
+Marketing|advertise|v|quảng cáo|They advertised the sale on the radio.
+Marketing|campaign|n|chiến dịch|The new campaign targets young customers.
+Marketing|survey|n|khảo sát|Customers completed a short online survey.
+Marketing|launch|v, n|ra mắt (sản phẩm)|The product will be launched in March.
+Marketing|consumer|n|người tiêu dùng|Consumers prefer eco-friendly packaging.
+Marketing|brochure|n|tờ quảng cáo, sách giới thiệu|Pick up a brochure at the front desk.
+Marketing|discount|n|giảm giá|Members get a 10% discount.
+Marketing|feedback|n|phản hồi, góp ý|We welcome your feedback on our service.
+Sản xuất|warehouse|n|nhà kho|The goods are stored in our warehouse.
+Sản xuất|shipment|n|lô hàng, sự vận chuyển|The shipment arrived two days early.
+Sản xuất|inventory|n|hàng tồn kho|We check the inventory every Friday.
+Sản xuất|supplier|n|nhà cung cấp|We are looking for a new paper supplier.
+Sản xuất|defective|adj|bị lỗi|Defective items can be returned for free.
+Sản xuất|refund|n, v|hoàn tiền|You will receive a full refund.
+Sản xuất|warranty|n|bảo hành|The printer comes with a two-year warranty.
+Sản xuất|assemble|v|lắp ráp|The parts are assembled in Vietnam.
+Sản xuất|maintenance|n|bảo trì|The elevator is closed for maintenance.
+Văn phòng|photocopier|n|máy photocopy|The photocopier on the third floor is out of order.
+Văn phòng|conference call|n|cuộc gọi hội nghị|We have a conference call with the Tokyo office at 10.
+Văn phòng|assignment|n|nhiệm vụ được giao|Each team member was given a different assignment.
+Văn phòng|department|n|phòng, ban|She works in the accounting department.
+Văn phòng|supplies|n|đồ dùng, vật tư|Office supplies are kept in the cabinet.
+Văn phòng|file|v|sắp xếp, lưu hồ sơ|Please file these documents alphabetically.
+Văn phòng|organize|v|tổ chức, sắp xếp|Who is organizing the farewell party?
+Văn phòng|notify|v|thông báo|Please notify us of any changes.
+Văn phòng|confirm|v|xác nhận|Please confirm your attendance by email.
+Văn phòng|remind|v|nhắc nhở|Remind me to call the client this afternoon.
+Văn phòng|in charge of|phr|phụ trách|Mr. Park is in charge of the project.
+Văn phòng|workload|n|khối lượng công việc|The new hire will reduce our workload.
+Văn phòng|headquarters|n|trụ sở chính|The company's headquarters are in Singapore.
+Văn phòng|branch|n|chi nhánh|The bank is opening a new branch downtown.
+Văn phòng|approve|v|phê duyệt|The director approved the proposal.
+Văn phòng|draft|n, v|bản nháp; soạn thảo|Please send me a draft of the letter.
+Văn phòng|revise|v|chỉnh sửa|We need to revise the schedule.
+Kinh doanh|client|n|khách hàng|We are meeting an important client today.
+Kinh doanh|proposal|n|bản đề xuất|The board accepted our proposal.
+Kinh doanh|quarter|n|quý (3 tháng)|Sales were strong in the first quarter.
+Kinh doanh|figures|n|số liệu|The sales figures will be released tomorrow.
+Kinh doanh|forecast|n, v|dự báo|The forecast shows steady growth.
+Kinh doanh|partnership|n|quan hệ đối tác|The two firms formed a partnership.
+Kinh doanh|annual|adj|hằng năm|The annual report is now available.
+Kinh doanh|expand|v|mở rộng|The company plans to expand into Asia.
+Kinh doanh|strategy|n|chiến lược|We need a new marketing strategy.
+Kinh doanh|investment|n|khoản đầu tư|The investment paid off quickly.
+Kinh doanh|loss|n|sự thua lỗ|The store reported a loss last year.
+Kinh doanh|deal|n|thỏa thuận, giao dịch|They closed the deal on Friday.
+Kinh doanh|terms|n|điều khoản|Please read the terms of the agreement.
+Kinh doanh|agreement|n|thỏa thuận|Both sides reached an agreement.
+Kinh doanh|sector|n|lĩnh vực, ngành|The tech sector is growing fast.
+Kinh doanh|enterprise|n|doanh nghiệp|Small enterprises need more support.
+Kinh doanh|outsource|v|thuê ngoài|They outsource their customer support.
+Tài chính|account|n|tài khoản|I'd like to open a savings account.
+Tài chính|deposit|n, v|tiền gửi; gửi tiền|You can deposit cash at any branch.
+Tài chính|withdraw|v|rút tiền|You can withdraw money from the ATM.
+Tài chính|balance|n|số dư|Check your account balance online.
+Tài chính|loan|n|khoản vay|The bank approved the loan.
+Tài chính|interest rate|n|lãi suất|Interest rates rose this month.
+Tài chính|transaction|n|giao dịch|Each transaction is recorded.
+Tài chính|payment|n|sự thanh toán|Payment is due on the first of the month.
+Tài chính|receipt|n|biên lai|Keep your receipt for returns.
+Tài chính|tax|n|thuế|All prices include tax.
+Tài chính|audit|n, v|kiểm toán|The accounts are audited every year.
+Tài chính|accountant|n|kế toán viên|Our accountant will review the figures.
+Tài chính|fee|n|phí|There is no fee for online transfers.
+Tài chính|overdue|adj|quá hạn|This bill is two weeks overdue.
+Tài chính|currency|n|tiền tệ|You can exchange currency at the airport.
+Tài chính|fund|n, v|quỹ; tài trợ|The project is funded by the city.
+Nhân sự|hire|v|thuê, tuyển|We hired three new designers.
+Nhân sự|position|n|vị trí công việc|The position is open to all applicants.
+Nhân sự|resume|n|sơ yếu lý lịch|Please attach your resume to the email.
+Nhân sự|reference|n|người/thư giới thiệu|Please provide two references.
+Nhân sự|salary|n|lương|The salary depends on experience.
+Nhân sự|full-time|adj|toàn thời gian|This is a full-time position.
+Nhân sự|part-time|adj|bán thời gian|She works part-time on weekends.
+Nhân sự|experience|n|kinh nghiệm|At least two years of experience is required.
+Nhân sự|personnel|n|nhân sự, nhân viên|All personnel must wear ID badges.
+Nhân sự|staff|n|đội ngũ nhân viên|The staff will be trained next week.
+Nhân sự|trainee|n|thực tập sinh, học viên|Each trainee is assigned a mentor.
+Nhân sự|workshop|n|hội thảo thực hành|She led a workshop on leadership.
+Nhân sự|leave|n|nghỉ phép|He is on sick leave this week.
+Nhân sự|bonus|n|tiền thưởng|Employees received a year-end bonus.
+Nhân sự|transfer|v, n|thuyên chuyển|She was transferred to the Hanoi office.
+Nhân sự|shift|n|ca làm việc|I work the night shift this week.
+Nhân sự|dedicated|adj|tận tụy|He is a dedicated employee.
+Du lịch|passenger|n|hành khách|Passengers should arrive two hours early.
+Du lịch|check in|v|làm thủ tục (nhận phòng, lên máy bay)|You can check in online.
+Du lịch|check out|v|trả phòng|Guests must check out by 11 a.m.
+Du lịch|round-trip|adj|khứ hồi|A round-trip ticket costs $300.
+Du lịch|one-way|adj|một chiều|I'd like a one-way ticket to Hue.
+Du lịch|aisle|n|lối đi giữa các hàng ghế|Would you like a window or an aisle seat?
+Du lịch|gate|n|cổng lên máy bay|The flight leaves from Gate 12.
+Du lịch|customs|n|hải quan|All passengers must go through customs.
+Du lịch|vacancy|n|phòng trống; vị trí trống|The hotel has no vacancies this weekend.
+Du lịch|excursion|n|chuyến tham quan ngắn|An excursion to the islands is included.
+Du lịch|sightseeing|n|việc tham quan|We went sightseeing in the old town.
+Du lịch|tourist attraction|n|điểm tham quan|The bridge is a famous tourist attraction.
+Du lịch|travel agency|n|công ty du lịch|We booked the trip through a travel agency.
+Du lịch|cancel|v|hủy|The flight was canceled due to the storm.
+Du lịch|available|adj|có sẵn, còn trống|Is there a room available tonight?
+Du lịch|commute|v, n|đi lại hằng ngày (đi làm)|I commute to work by bus.
+Nhà hàng|cuisine|n|ẩm thực|The restaurant serves Italian cuisine.
+Nhà hàng|appetizer|n|món khai vị|We ordered two appetizers.
+Nhà hàng|beverage|n|đồ uống|Beverages are not included in the price.
+Nhà hàng|catering|n|dịch vụ cung cấp đồ ăn|A catering company will provide lunch.
+Nhà hàng|chef|n|bếp trưởng, đầu bếp|The chef recommends the grilled fish.
+Nhà hàng|diner|n|thực khách|The restaurant can seat 80 diners.
+Nhà hàng|book a table|phr|đặt bàn|I'd like to book a table for four.
+Nhà hàng|bill|n|hóa đơn|Could we have the bill, please?
+Nhà hàng|tip|n|tiền boa|A tip is included in the bill.
+Nhà hàng|vegetarian|adj|ăn chay|Do you have any vegetarian dishes?
+Nhà hàng|ingredient|n|nguyên liệu|We use only fresh ingredients.
+Nhà hàng|banquet|n|tiệc lớn|The awards banquet starts at 7 p.m.
+Nhà hàng|order|n, v|gọi món; đơn hàng|Are you ready to order?
+Mua sắm|purchase|n, v|mua; việc mua|You can make a purchase online.
+Mua sắm|customer service|n|dịch vụ khách hàng|Contact customer service for help.
+Mua sắm|exchange|v, n|đổi (hàng)|You can exchange the item within 14 days.
+Mua sắm|in stock|phr|còn hàng|The blue model is in stock.
+Mua sắm|out of stock|phr|hết hàng|This item is currently out of stock.
+Mua sắm|merchandise|n|hàng hóa|All merchandise is 20% off.
+Mua sắm|retailer|n|nhà bán lẻ|The retailer has 50 stores nationwide.
+Mua sắm|cashier|n|thu ngân|Please pay the cashier.
+Mua sắm|checkout|n|quầy thanh toán|There is a long line at the checkout.
+Mua sắm|catalog|n|danh mục sản phẩm|Our new catalog is available online.
+Mua sắm|affordable|adj|giá phải chăng|The shop sells affordable furniture.
+Mua sắm|coupon|n|phiếu giảm giá|Bring this coupon for a free drink.
+Mua sắm|deliver|v|giao hàng|We deliver within two days.
+Mua sắm|place an order|phr|đặt hàng|You can place an order by phone.
+Mua sắm|valid|adj|có hiệu lực|The coupon is valid until June 30.
+Sản xuất|factory|n|nhà máy|The factory runs 24 hours a day.
+Sản xuất|equipment|n|thiết bị|All equipment must be checked daily.
+Sản xuất|machinery|n|máy móc|The new machinery increased output.
+Sản xuất|output|n|sản lượng|Output rose by 12% this year.
+Sản xuất|quality control|n|kiểm soát chất lượng|Every product passes quality control.
+Sản xuất|inspect|v|kiểm tra, thanh tra|Inspectors will visit the plant on Monday.
+Sản xuất|manufacture|v|sản xuất|The company manufactures car parts.
+Sản xuất|raw materials|n|nguyên liệu thô|Raw materials have become more expensive.
+Sản xuất|operate|v|vận hành|Only trained staff may operate this machine.
+Sản xuất|safety regulations|n|quy định an toàn|Workers must follow safety regulations.
+Sản xuất|production line|n|dây chuyền sản xuất|A new production line was installed.
+Sản xuất|distribute|v|phân phối|The goods are distributed across Asia.
+Sản xuất|logistics|n|hậu cần, vận chuyển|She manages logistics for the company.
+Sản xuất|facility|n|cơ sở, nhà xưởng|The new facility will open in May.
+Marketing|target|v, n|nhắm tới; mục tiêu|The ad targets young professionals.
+Marketing|market research|n|nghiên cứu thị trường|Market research shows strong demand.
+Marketing|demand|n|nhu cầu|Demand for electric cars is rising.
+Marketing|trend|n|xu hướng|We follow the latest trends.
+Marketing|slogan|n|khẩu hiệu|The new slogan is easy to remember.
+Marketing|commercial|n|quảng cáo trên TV, radio|The commercial will air next week.
+Marketing|brand|n|thương hiệu|The brand is well known in Vietnam.
+Marketing|sponsor|v, n|tài trợ; nhà tài trợ|The bank sponsors the city marathon.
+Marketing|exhibition|n|triển lãm|The exhibition opens on Monday.
+Marketing|trade show|n|hội chợ thương mại|We will have a booth at the trade show.
+Marketing|promotional|adj|mang tính khuyến mãi|Promotional materials were sent to stores.
+Marketing|reputation|n|danh tiếng|The firm has a good reputation.
+Marketing|loyal|adj|trung thành|We reward loyal customers.
+Marketing|satisfaction|n|sự hài lòng|Customer satisfaction is our priority.
+Công nghệ|device|n|thiết bị|Please turn off all electronic devices.
+Công nghệ|install|v|cài đặt, lắp đặt|The technician installed the new software.
+Công nghệ|update|n, v|cập nhật|A software update is available.
+Công nghệ|password|n|mật khẩu|Change your password every three months.
+Công nghệ|technician|n|kỹ thuật viên|A technician will fix the printer.
+Công nghệ|malfunction|n, v|trục trặc, hỏng|The system malfunctioned this morning.
+Công nghệ|upgrade|v, n|nâng cấp|We plan to upgrade our computers.
+Công nghệ|database|n|cơ sở dữ liệu|Customer details are stored in the database.
+Công nghệ|access|n, v|truy cập, ra vào|You need a code to access the building.
+Công nghệ|attachment|n|tệp đính kèm|Please see the attachment for details.
+Công nghệ|download|v|tải xuống|You can download the form from our website.
+Công nghệ|network|n|mạng|The network will be down for an hour.
+Nhà ở|tenant|n|người thuê nhà|The tenant pays rent monthly.
+Nhà ở|landlord|n|chủ nhà (cho thuê)|Contact the landlord about repairs.
+Nhà ở|lease|n, v|hợp đồng thuê; cho thuê|The lease expires in December.
+Nhà ở|rent|n, v|tiền thuê; thuê|The rent includes water and electricity.
+Nhà ở|property|n|bất động sản, tài sản|The property is close to the station.
+Nhà ở|renovate|v|cải tạo, sửa sang|The lobby is being renovated.
+Nhà ở|construction|n|việc xây dựng|Construction will finish next year.
+Nhà ở|utilities|n|điện, nước, gas (tiện ích)|Utilities are not included in the rent.
+Nhà ở|spacious|adj|rộng rãi|The apartment is bright and spacious.
+Nhà ở|real estate agent|n|người môi giới bất động sản|A real estate agent showed us the house.
+Nhà ở|relocate|v|chuyển địa điểm|The office will relocate to District 7.
+Nhà ở|downtown|adv, n|ở trung tâm thành phố|The hotel is located downtown.
+Sức khỏe|appointment|n|cuộc hẹn|I have a dentist appointment at 3.
+Sức khỏe|prescription|n|đơn thuốc|You need a prescription for this medicine.
+Sức khỏe|pharmacy|n|hiệu thuốc|The pharmacy is open until 10 p.m.
+Sức khỏe|clinic|n|phòng khám|The clinic is closed on Sundays.
+Sức khỏe|patient|n|bệnh nhân|The doctor sees 30 patients a day.
+Sức khỏe|insurance|n|bảo hiểm|Health insurance is provided by the company.
+Sức khỏe|checkup|n|buổi kiểm tra sức khỏe|Employees get a free annual checkup.
+Sức khỏe|symptom|n|triệu chứng|Tell the doctor about your symptoms.
+Sức khỏe|recover|v|hồi phục|He is recovering from the flu.
+Sức khỏe|fitness center|n|phòng tập thể hình|The hotel has a fitness center.
+Sự kiện|conference|n|hội nghị|The conference will take place in Hanoi.
+Sự kiện|venue|n|địa điểm tổ chức|The venue can hold 500 guests.
+Sự kiện|registration|n|sự đăng ký|Registration closes on May 1.
+Sự kiện|keynote speaker|n|diễn giả chính|The keynote speaker is a famous economist.
+Sự kiện|participant|n|người tham gia|Each participant will receive a certificate.
+Sự kiện|seminar|n|hội thảo chuyên đề|She is giving a seminar on finance.
+Sự kiện|host|v, n|đăng cai, tổ chức; chủ nhà|The city will host the festival.
+Sự kiện|reception|n|tiệc chiêu đãi; quầy lễ tân|A welcome reception will follow the talk.
+Sự kiện|ceremony|n|buổi lễ|The award ceremony starts at 7.
+Sự kiện|celebrate|v|kỷ niệm, ăn mừng|We are celebrating our tenth anniversary.
+Sự kiện|anniversary|n|ngày kỷ niệm|The company's 20th anniversary is next month.
+Sự kiện|invitation|n|lời mời, thiệp mời|Thank you for the invitation.`;
+const V=RAW.split('\n').map((l,i)=>{const [t,w,p,vi,ex]=l.split('|');return {i,t,w,p,vi,ex}});
+const Q=[
+["The manager asked all employees to submit their reports ___ Friday.",["by","until","on","at"],0,"“by + mốc thời gian” = chậm nhất là, trước. “until” dùng cho hành động kéo dài đến một thời điểm."],
+["Ms. Tanaka is ___ for organizing the annual conference.",["response","responsible","responsibly","responsibility"],1,"Cụm cố định: be responsible for (chịu trách nhiệm về). Sau “is” cần tính từ."],
+["The new software will help us work more ___.",["efficient","efficiency","efficiently","efficiencies"],2,"Bổ nghĩa cho động từ “work” → cần trạng từ (đuôi -ly)."],
+["___ the heavy rain, the outdoor event was held as scheduled.",["Although","Despite","Because","However"],1,"Sau chỗ trống là cụm danh từ (the heavy rain) → dùng Despite. “Although” phải đi với mệnh đề có chủ ngữ + động từ."],
+["All visitors must sign in at the front desk ___ entering the building.",["before","during","among","until"],0,"before + V-ing: trước khi làm gì. “during” đi với danh từ, “among” = giữa nhiều người/vật."],
+["The quarterly report ___ by the finance team last week.",["prepared","was prepared","is preparing","has prepared"],1,"Có “by the finance team” và “last week” → bị động thì quá khứ đơn: was + V3."],
+["If the shipment ___ late, we will contact the supplier.",["arrive","arrives","arrived","will arrive"],1,"Câu điều kiện loại 1: If + hiện tại đơn, will + V. Chủ ngữ số ít → arrives."],
+["Mr. Kim has worked at the company ___ 2015.",["for","since","from","during"],1,"Thì hiện tại hoàn thành + mốc thời gian (2015) → since. “for” đi với khoảng thời gian (for 10 years)."],
+["Please send the documents to ___ in the accounting department.",["I","my","me","mine"],2,"Sau giới từ “to” cần đại từ tân ngữ → me."],
+["The hotel offers a ___ shuttle service to the airport.",["compliment","complimentary","complimenting","complimented"],1,"Trước danh từ (shuttle service) cần tính từ. complimentary = miễn phí — từ rất hay gặp trong TOEIC."],
+["The candidate ___ we interviewed yesterday has excellent skills.",["which","whose","whom","what"],2,"Đại từ quan hệ chỉ người, làm tân ngữ của “interviewed” → whom. “which” dùng cho vật."],
+["Neither the manager ___ his assistant was available for the meeting.",["or","nor","and","but"],1,"Cặp liên từ: neither … nor (không … cũng không). Either đi với or, both đi với and."],
+["The conference room is ___ larger than the one we used last year.",["very","much","more","most"],1,"Nhấn mạnh so sánh hơn dùng much / far / even + adj-er. Không dùng “very” trước so sánh hơn."],
+["Employees are encouraged ___ public transportation.",["use","using","to use","used"],2,"Cấu trúc: be encouraged to + V nguyên mẫu."],
+["The company's profits increased ___ by 15% this year.",["significant","significance","significantly","signify"],2,"Bổ nghĩa cho động từ “increased” → trạng từ significantly."],
+["We look forward to ___ you at the event.",["see","seeing","seen","be seen"],1,"look forward to + V-ing (“to” ở đây là giới từ, không phải to-infinitive)."],
+["The training session will be held ___ the second floor.",["in","on","at","to"],1,"Tầng của tòa nhà dùng giới từ on: on the second floor."],
+["___ you need any assistance, please contact customer service.",["Should","Would","Had","Unless"],0,"Đảo ngữ điều kiện loại 1: Should + S + V = If + S + V. Câu này = If you need any assistance."],
+["The marketing team has ___ completed the new campaign.",["yet","already","still","ever"],1,"Câu khẳng định, hiện tại hoàn thành, nghĩa “đã … rồi” → already. “yet” dùng trong câu phủ định/nghi vấn."],
+["Ms. Lopez, ___ has led the sales team for five years, will be promoted next month.",["who","which","whose","that"],0,"Chỉ người, làm chủ ngữ trong mệnh đề quan hệ → who. Sau dấu phẩy không dùng “that”."],
+["The price of the tour includes ___ meals and accommodation.",["both","either","neither","whether"],0,"both … and (cả … lẫn …). Either đi với or, neither đi với nor."],
+["The director made a final ___ about the budget.",["decide","decisive","decision","decisively"],2,"Sau tính từ “final” cần danh từ → decision. Cụm: make a decision."],
+["Customers can return the product ___ 30 days of purchase.",["within","between","along","across"],0,"within + khoảng thời gian = trong vòng. Rất hay gặp với chính sách hoàn tiền, bảo hành."],
+["The sales figures were ___ than we had expected.",["high","higher","highest","highly"],1,"Có “than” → so sánh hơn: higher."]
+];
+const TOPICS=['Tất cả',...new Set(V.map(v=>v.t))];
+const store={get(k,d){try{const x=localStorage.getItem(k);return x==null?d:JSON.parse(x)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(store.get('toeic-known',[])),best=store.get('toeic-best',null),streak=0;
+let topic=store.get('toeic-topic','Tất cả');if(!TOPICS.includes(topic))topic='Tất cả';
+let order=V.map(v=>v.i),idx=0,flipped=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const inTopic=v=>topic==='Tất cả'||v.t===topic;
+function deck(){return order.map(i=>V[i]).filter(v=>inTopic(v)&&(!$('onlyNew').checked||!known.has(v.i)))}
+function saveKnown(){store.set('toeic-known',[...known]);stats()}
+function stats(){$('sKnown').textContent=known.size+'/'+V.length;$('sBest').textContent=best==null?'–':best+'/10';$('sStreak').textContent=streak}
+function speak(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+function chips(){$('chips').innerHTML=TOPICS.map(t=>`<button class="chip" aria-pressed="${t===topic}" data-t="${t}">${t}</button>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;topic=b.dataset.t;store.set('toeic-topic',topic);idx=0;flipped=false;chips();renderFC();renderList();if(view==='viet')newWord()});
+
+function renderFC(){
+  const d=deck();const box=$('fcBox');
+  ['prev','next','flipB','knowB'].forEach(id=>$(id).disabled=!d.length);
+  if(!d.length){$('fcCount').textContent='';box.innerHTML=`<div class="empty"><h2>Bạn đã thuộc hết từ ở chủ đề này 🎉</h2><p>Bỏ chọn “Chỉ ôn từ chưa thuộc” để ôn lại, hoặc chọn chủ đề khác.</p></div>`;return}
+  if(idx>=d.length)idx=0;const v=d[idx],k=known.has(v.i);
+  $('fcCount').textContent=`Thẻ ${idx+1} / ${d.length}`;
+  $('knowB').textContent=k?'Bỏ đánh dấu thuộc':'Đã thuộc ✓';
+  box.innerHTML=`<div class="scene" id="scene" role="button" tabindex="0" aria-label="Lật thẻ"><div class="flip${flipped?' on':''}">
+    <div class="face"><span class="tag">${v.t}</span>${k?'<span class="known-badge">✓ đã thuộc</span>':''}
+      <p class="word">${v.w}</p><div class="pos">(${v.p})</div>
+      <button class="speak" id="spk" aria-label="Nghe phát âm">🔊 Nghe phát âm</button>
+      <div class="hint">Chạm vào thẻ để xem nghĩa</div></div>
+    <div class="face back"><span class="tag">${v.w} · ${v.p}</span>
+      <p class="vi">${v.vi}</p><p class="ex">“${v.ex}”</p></div>
+  </div></div>`;
+  $('scene').addEventListener('click',e=>{if(e.target.closest('#spk')){speak(v.w);return}flip()});
+}
+function flip(){flipped=!flipped;const f=document.querySelector('.flip');if(f)f.classList.toggle('on',flipped)}
+function move(n){const d=deck();if(!d.length)return;idx=(idx+n+d.length)%d.length;flipped=false;renderFC()}
+function toggleKnown(){const d=deck();if(!d.length)return;const v=d[idx];known.has(v.i)?known.delete(v.i):known.add(v.i);saveKnown();
+  if($('onlyNew').checked&&known.has(v.i)){flipped=false}else if(!$('onlyNew').checked)move(1);renderFC();renderList()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('flipB').onclick=flip;$('knowB').onclick=toggleKnown;
+$('shuf').onclick=()=>{order=shuffle(order);idx=0;flipped=false;renderFC()};
+$('onlyNew').onchange=()=>{idx=0;flipped=false;renderFC()};
+
+/* Part 5 quiz */
+let qz=null;
+function startQuiz(){qz={list:shuffle(Q.map((_,i)=>i)).slice(0,10),n:0,score:0,done:false};renderQuiz()}
+function renderQuiz(){
+  const el=$('v-ngu-phap');if(!qz){el.innerHTML=`<div class="icard"><h2 style="margin:0 0 10px">Luyện Part 5 — Hoàn thành câu</h2><p>10 câu ngẫu nhiên trong ${Q.length} câu, đúng dạng đề thi thật: từ loại, giới từ, thì, mệnh đề quan hệ, liên từ. Mỗi câu có giải thích bằng tiếng Việt.</p><p class="hint">Mẹo thi: Part 5 nên làm khoảng 20–30 giây một câu. Nhìn đáp án trước — nếu 4 đáp án là cùng một từ khác đuôi, chỉ cần xem từ loại cần điền.</p><div class="row" style="justify-content:start;margin-top:16px"><button class="btn red" id="qs">Bắt đầu</button></div></div>`;$('qs').onclick=startQuiz;return}
+  if(qz.n>=qz.list.length){
+    if(!qz.done){qz.done=true;if(best==null||qz.score>best){best=qz.score;store.set('toeic-best',best)}stats()}
+    const msg=qz.score>=8?'Rất tốt! Bạn đang đi đúng hướng cho mốc 600+.':qz.score>=6?'Khá ổn — xem lại các câu sai và làm thêm một lượt nhé.':'Cứ từ từ — đọc kỹ phần giải thích, lượt sau sẽ tốt hơn.';
+    el.innerHTML=`<div class="icard" style="text-align:center"><h2 style="margin:0">Kết quả</h2><div class="big">${qz.score}/10</div><p>${msg}</p><div class="row"><button class="btn red" id="qs">Làm lượt mới</button></div></div>`;$('qs').onclick=startQuiz;return}
+  const [q,o,a,ex]=Q[qz.list[qz.n]];
+  el.innerHTML=`<div class="bar"><i style="width:${qz.n*10}%"></i></div><div class="count">Câu ${qz.n+1}/10 · Đúng: ${qz.score}</div>
+  <div class="icard"><span class="tag">Part 5</span><p class="q">${q.replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p>
+  <div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">(${'ABCD'[i]}) ${t}</button>`).join('')}</div><div id="qexp"></div></div>`;
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const pick=+b.dataset.i,ok=pick===a;if(ok)qz.score++;
+    el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const i=+x.dataset.i;if(i===a)x.classList.add('right');else if(i===pick)x.classList.add('wrong')});
+    $('qexp').innerHTML=`<div class="exp${ok?'':' bad'}"><b>${ok?'Chính xác!':'Chưa đúng — đáp án là ('+'ABCD'[a]+') '+o[a]+'.'}</b><br>${ex}</div><div class="row" style="justify-content:end;margin-top:14px"><button class="btn red" id="qn">${qz.n===9?'Xem kết quả':'Câu tiếp →'}</button></div>`;
+    $('qn').onclick=()=>{qz.n++;renderQuiz()};$('qn').focus()});
+}
+
+/* Typing practice */
+let cur=null,answered=false;
+function newWord(){const pool=V.filter(inTopic);const p=pool.filter(v=>!known.has(v.i));const src=p.length?p:pool;cur=src[Math.floor(Math.random()*src.length)];answered=false;renderWrite()}
+function renderWrite(){
+  const el=$('v-viet');
+  el.innerHTML=`<div class="icard"><span class="tag">${cur.t} · ${cur.p}</span><p class="hint" style="margin:0 0 4px">Viết từ tiếng Anh có nghĩa là:</p><p class="vi">${cur.vi}</p>
+  <form id="wf"><input type="text" id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…" aria-label="Từ tiếng Anh">
+  <div class="row" style="justify-content:start;margin-top:12px"><button class="btn red" type="submit">Kiểm tra</button><button class="btn" type="button" id="wh">Gợi ý</button><button class="btn" type="button" id="ws">Bỏ qua</button></div></form><div id="wr"></div></div>
+  <p class="note">Ưu tiên các từ bạn chưa đánh dấu “đã thuộc”. Gõ đúng chính tả rất quan trọng cho Part 5–6.</p>`;
+  const wi=$('wi');wi.focus();
+  $('wh').onclick=()=>{const w=cur.w;$('wr').innerHTML=`<div class="exp">Gợi ý: <b>${w[0]}${w.slice(1).replace(/[a-z]/gi,'_ ')}</b> (${w.length} ký tự)</div>`};
+  $('ws').onclick=newWord;
+  $('wf').onsubmit=e=>{e.preventDefault();if(answered){newWord();return}
+    const g=wi.value.trim().toLowerCase();if(!g)return;answered=true;const ok=g===cur.w.toLowerCase();streak=ok?streak+1:0;stats();
+    $('wr').innerHTML=`<div class="exp${ok?'':' bad'}"><b>${ok?'Đúng rồi!':'Chưa đúng. Đáp án: '+cur.w}</b><br><i>${cur.ex}</i></div><p class="hint">Nhấn Enter để sang từ mới.</p>`;
+    wi.readOnly=true;if(ok)speak(cur.w)};
+}
+
+/* Word list */
+function renderList(){
+  const s=$('search').value.trim().toLowerCase();
+  const rows=V.filter(v=>inTopic(v)&&(!s||v.w.toLowerCase().includes(s)||v.vi.toLowerCase().includes(s))).sort((a,b)=>TOPICS.indexOf(a.t)-TOPICS.indexOf(b.t)||a.i-b.i);
+  $('tbody').innerHTML=rows.map(v=>`<tr><td class="w">${v.w}</td><td>${v.p}</td><td>${v.vi}</td><td class="x">${v.ex}</td><td><input type="checkbox" data-k="${v.i}" ${known.has(v.i)?'checked':''} aria-label="Đã thuộc ${v.w}"></td></tr>`).join('')||'<tr><td colspan="5">Không tìm thấy từ nào.</td></tr>';
+  $('listNote').textContent=`${rows.length} từ · chủ đề: ${topic}`;
+}
+$('search').addEventListener('input',renderList);
+$('tbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)return;e.target.checked?known.add(+k):known.delete(+k);saveKnown();renderFC()});
+
+/* Views */
+const VIEWS=['the','ngu-phap','viet','danh-sach'];let view='the';
+function show(v){if(!VIEWS.includes(v))v='the';view=v;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
+  if(v==='ngu-phap'&&(!qz||qz.done))renderQuiz();if(v==='viet')newWord();if(v==='danh-sach')renderList()}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;try{history.replaceState(null,'','#'+t.dataset.v)}catch(err){}show(t.dataset.v)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('keydown',e=>{if(view!=='the'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key.toLowerCase()==='k')toggleKnown()});
+
+chips();stats();renderFC();show(location.hash.slice(1)||'the');
+}
+</script>
+</body>
+</html>

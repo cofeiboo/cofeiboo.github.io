@@ -86,6 +86,27 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 .face.back{align-content:start;overflow:auto;padding-top:70px}
 .kb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}.kb .tr{height:10px;background:var(--chip);border-radius:9px;overflow:hidden}.kb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn))}.kb span:last-child{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
 .unk{min-height:36px;padding:4px 12px;font-size:14px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.area{display:grid;gap:2px;text-align:left;border:2px solid transparent;border-radius:14px;padding:14px 18px;background:var(--card);cursor:pointer;box-shadow:0 3px 0 var(--shadow)}
+.area b{font:800 clamp(20px,3vw,26px)/1.1 "Baloo 2",sans-serif;color:var(--blue)}.area small{color:var(--soft);font-size:14px}
+.area[aria-pressed=true]{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 12%,var(--card))}.area[aria-pressed=true] b{color:var(--grn)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pc{border:0;border-radius:12px;padding:10px 12px;text-align:left;background:var(--card);cursor:pointer;box-shadow:0 2px 0 var(--shadow);display:grid;gap:2px}
+.pc b{font:800 22px/1 "Baloo 2",sans-serif;color:var(--blue)}.pc span{font-weight:600;font-size:14px}.pc small{font-size:13px;color:var(--soft)}
+.pc[aria-pressed=true]{background:var(--blue);color:#fff}.pc[aria-pressed=true] b,.pc[aria-pressed=true] small{color:#fff}
+.plain{background:var(--card);border-radius:12px;padding:22px clamp(16px,3vw,28px);width:100%;box-shadow:0 3px 0 var(--shadow)}
+.plain h2{margin:0 0 6px;font-size:clamp(24px,3.4vw,30px)}.plain ol,.plain ul{padding-left:1.2em;margin:10px 0}.plain li{margin:6px 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.kpis span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;width:100%}
+.vi2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:0 2px 0 var(--shadow)}
+.vi2 b{color:var(--ink)}.vi2 span{grid-column:2;color:var(--soft);font-size:14px}
+.spk{grid-row:span 2;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;color:var(--blue)}
+.cards{display:grid;gap:10px;width:100%}.cd{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 2px 0 var(--shadow);border-left:5px solid var(--blue)}
+.cd.trap{border-left-color:var(--red)}.cd h3{margin:0 0 4px;font-size:17px}.cd p{margin:4px 0}.cd .eg{font-style:italic;color:var(--soft)}
+.ctx{white-space:pre-wrap;background:color-mix(in srgb,var(--blue) 7%,var(--card));border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:15.5px}
+.ctx.hid{color:transparent;text-shadow:0 0 9px color-mix(in srgb,var(--ink) 45%,transparent);user-select:none}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:600px){.areas{grid-template-columns:1fr}}
 .note{font-size:14px;color:var(--soft);text-align:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.flip,.bar i{transition:none}}
@@ -99,17 +120,26 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h36v14a16 16 0 0 1-16 16h-4A16 16 0 0 1 10 40z" fill="#fff"/><path d="M46 30h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="5"/><path d="M10 26h36v6H10z" fill="#bfe8cf"/><path d="M30 20c-8-2-10-10-6-16 8 2 10 9 6 16z" fill="#22c55e"/><path d="M30 20c2-6 6-9 12-10-1 7-5 10-12 10z" fill="#4ade80"/><circle cx="22" cy="40" r="2.6" fill="#1d4ed8"/><circle cx="34" cy="40" r="2.6" fill="#1d4ed8"/><path d="M25 46q3 3 6 0" stroke="#1d4ed8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><h1>CofeiBoo</h1><p>Ôn TOEIC mỗi ngày một ít — từ vựng, ngữ pháp Part 5, mục tiêu 600+.</p></div></div>
   <div class="stats">
     <div class="stat"><b id="sKnown">0</b><span>từ đã thuộc</span></div>
-    <div class="stat"><b id="sBest">–</b><span>điểm Part 5 tốt nhất</span></div>
+    <div class="stat"><b id="sBest">0</b><span>câu luyện Part đúng</span></div>
     <div class="stat"><b id="sStreak">0</b><span>chuỗi viết đúng</span></div>
   </div>
 </header>
 
 <main class="band wrap">
+  <nav class="areas" aria-label="Khu vực học">
+    <button class="area" data-a="tu-vung"><b>Từ vựng</b><small>2.101 từ · thẻ · viết · đã thuộc</small></button>
+    <button class="area" data-a="part"><b>Luyện Part 1–7</b><small>từ hay gặp · cấu trúc · bẫy · luyện tập</small></button>
+  </nav>
+  <div id="A-part" hidden>
+    <div class="parts" id="parts"></div>
+    <div class="tabs" id="ptabs"></div>
+    <section id="pbody" class="stage"></section>
+  </div>
+  <div id="A-tu-vung">
   <div class="chips" id="chips" aria-label="Nhóm chủ đề"></div>
   <div class="subrow"><label for="sub">Chủ đề nhỏ</label><select id="sub"></select></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="the">Thẻ từ vựng</button>
-    <button class="tab" role="tab" data-v="ngu-phap">Ngữ pháp Part 5</button>
     <button class="tab" role="tab" data-v="viet">Viết từ</button>
     <button class="tab" role="tab" data-v="danh-sach">Danh sách từ</button>
     <button class="tab" role="tab" data-v="da-thuoc">Từ đã thuộc</button>
@@ -131,7 +161,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="note">Phím tắt: Space lật thẻ · ← → chuyển thẻ · K đánh dấu đã thuộc · Đọc bồi: chữ IN HOA là âm nhấn</p>
   </section>
 
-  <section id="v-ngu-phap" class="stage" hidden></section>
 
   <section id="v-viet" class="stage" hidden></section>
 
@@ -147,6 +176,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="tablebox"><table class="stack"><thead><tr><th>Từ</th><th>Loại</th><th>Nghĩa</th><th>Chủ đề</th><th>Bỏ thuộc</th></tr></thead><tbody id="kBody"></tbody></table></div>
     <p class="note" id="kNote"></p><button class="btn" id="kMore" hidden>Xem thêm 200 từ</button>
   </section>
+  </div>
 </main>
 
 <script>
@@ -188,7 +218,7 @@ let order=[],idx=0,flipped=false,view='the',listLimit=200;
 const inTopic=v=>(group==='Tất cả'||v.g===group)&&(!sub||v.t===sub);
 function deck(){const m=$('mode').value;return order.map(i=>V[i]).filter(v=>inTopic(v)&&(m==='all'||(m==='new'?!known.has(v.w):known.has(v.w))))}
 function saveKnown(){store.set('cofeiboo-known',[...known]);stats();if(view==='da-thuoc')renderKnown()}
-function stats(){$('sKnown').textContent=known.size.toLocaleString('vi-VN')+'/'+V.length.toLocaleString('vi-VN');$('sBest').textContent=best==null?'–':best+'/10';$('sStreak').textContent=streak}
+function stats(){$('sKnown').textContent=known.size.toLocaleString('vi-VN')+'/'+V.length.toLocaleString('vi-VN');$('sBest').textContent=store.get('cofeiboo-pc',0);$('sStreak').textContent=streak}
 
 function chips(){
   const all=['Tất cả',...GROUPS];
@@ -299,15 +329,74 @@ function show(v){if(!VIEWS.includes(v))v='the';view=v;
   if(!V.length)return;
   if(v==='ngu-phap'&&(!qz||qz.done))renderQuiz();if(v==='viet')newWord();if(v==='danh-sach')renderList();if(v==='da-thuoc'){kLimit=200;renderKnown()}}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;show(t.dataset.v)});
-document.addEventListener('keydown',e=>{if(view!=='the'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+document.addEventListener('keydown',e=>{if(area!=='tu-vung'||view!=='the'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key.toLowerCase()==='k')toggleKnown()});
+
+
+/* ===== Areas ===== */
+let area=store.get('cofeiboo-area','tu-vung');
+function setArea(a){area=a==='part'?'part':'tu-vung';store.set('cofeiboo-area',area);
+  document.querySelectorAll('.area').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
+  $('A-part').hidden=area!=='part';$('A-tu-vung').hidden=area==='part';if(area==='part')renderPart()}
+document.querySelector('.areas').addEventListener('click',e=>{const b=e.target.closest('.area');if(b)setArea(b.dataset.a)});
+
+/* ===== Parts ===== */
+let PARTS=[],pid=store.get('cofeiboo-part',1),ptab=store.get('cofeiboo-ptab','tong-quan'),pq=null,hideText=store.get('cofeiboo-hide',false);
+const PT=[['tong-quan','Tổng quan & mẹo'],['tu','Từ & cụm hay gặp'],['cau-truc','Cấu trúc'],['bay','Bẫy thường gặp'],['luyen','Luyện tập']];
+const LINK={1:['Part 1 – Mô tả tranh',''],5:['Part 5 – Ngữ pháp',''],6:['Công việc & Văn phòng','Email & Văn bản (Part 6–7)'],7:['Công việc & Văn phòng','Email & Văn bản (Part 6–7)']};
+const curP=()=>PARTS.find(p=>p.id===pid)||PARTS[0];
+function loadParts(){fetch('parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PARTS=d;setArea(area)}).catch(()=>{$('pbody').innerHTML='<div class="empty">Không tải được nội dung Part. Tải lại trang nhé.</div>';setArea(area)})}
+function renderPart(){
+  if(!PARTS.length)return;
+  $('parts').innerHTML=PARTS.map(p=>`<button class="pc" aria-pressed="${p.id===pid}" data-p="${p.id}"><b>Part ${p.id}</b><span>${esc(p.name)}</span><small>${p.n} câu · ${p.sec}</small></button>`).join('');
+  const p=curP(),nq=p.sets.reduce((a,s)=>a+s.qs.length,0);
+  $('ptabs').innerHTML=PT.map(([k,l])=>`<button class="tab" aria-selected="${k===ptab}" data-pt="${k}">${l}${k==='luyen'?' · '+nq:''}</button>`).join('');
+  renderPBody();
+}
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pid=+b.dataset.p;store.set('cofeiboo-part',pid);pq=null;renderPart()});
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;ptab=b.dataset.pt;store.set('cofeiboo-ptab',ptab);pq=null;renderPart()});
+$('pbody').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say)}
+  const g=e.target.closest('[data-go]');if(g){const [gr,sb]=LINK[pid];group=gr;sub=sb;chips();refresh();setArea('tu-vung');show('the');window.scrollTo({top:0,behavior:'smooth'})}});
+function renderPBody(){
+  const p=curP(),el=$('pbody');
+  const src='<p class="src">Tổng hợp từ các dạng câu hỏi lặp lại trong đề thi thật và sách luyện đề ETS những năm gần đây (2024–2026). Câu ví dụ và bài luyện do CofeiBoo tự soạn theo đúng dạng, không chép nguyên văn đề.</p>';
+  if(ptab==='tong-quan'){el.innerHTML=`<div class="plain"><h2>Part ${p.id} – ${esc(p.name)}</h2><div class="kpis"><span>${p.sec}</span><span>${p.n} câu</span><span>${p.sets.reduce((a,s)=>a+s.qs.length,0)} câu luyện tập</span></div><p>${esc(p.desc)}</p><h3>Mẹo làm bài</h3><ol>${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${src}</div>`;return}
+  if(ptab==='tu'){const L=LINK[p.id];el.innerHTML=`${L?`<div class="row"><button class="btn red" data-go="1">Học bằng thẻ: ${esc(L[1]||L[0])}</button></div>`:''}<div class="vgrid">${p.vocab.map(([en,vi])=>{const say=en.split('→')[0].split('↔')[0].trim();return `<div class="vi2"><button class="spk" data-say="${esc(say)}" aria-label="Nghe ${esc(say)}">🔊</button><b>${esc(en)}</b><span>${esc(vi)}</span></div>`}).join('')}</div>`;return}
+  if(ptab==='cau-truc'){el.innerHTML=`<div class="cards">${p.structures.map(([a,b,c])=>`<div class="cd"><h3>${esc(a)}</h3><p>${esc(b)}</p>${c?`<p class="eg">${esc(c)}</p>`:''}</div>`).join('')}</div>`;return}
+  if(ptab==='bay'){el.innerHTML=`<div class="cards">${p.traps.map(([a,b,c],i)=>`<div class="cd trap"><h3>Bẫy ${i+1}: ${esc(a)}</h3><p>${esc(b)}</p>${c?`<p class="eg">${esc(c)}</p>`:''}</div>`).join('')}</div>`;return}
+  renderPQuiz();
+}
+function startPQuiz(){const p=curP();let sets=p.sets.slice();if(p.id===5)sets=shuffle(sets).slice(0,10);
+  const items=[];sets.forEach(s=>s.qs.forEach(q=>items.push({s,q})));pq={pid:p.id,items,n:0,score:0,done:false,ans:null};renderPQuiz()}
+const clean=t=>t.replace(/\b[WM]:\s*/g,'');
+function renderPQuiz(){
+  const p=curP(),el=$('pbody'),listen=p.sec==='Listening';
+  if(!pq||pq.pid!==p.id){el.innerHTML=`<div class="plain"><h2>Luyện tập Part ${p.id}</h2><p>${p.id===5?'10 câu ngẫu nhiên':'Các câu luyện'} đúng dạng đề, có giải thích tiếng Việt sau mỗi câu.${listen?' Bấm 🔊 để nghe bằng giọng đọc của máy. Bật “ẩn chữ” để luyện nghe như thi thật.':''}</p>${listen?`<label class="count"><input type="checkbox" id="hideT" ${hideText?'checked':''}> Luyện nghe: ẩn chữ</label>`:''}<div class="row" style="justify-content:start;margin-top:14px"><button class="btn red" id="pqs">Bắt đầu</button></div></div>`;
+    if(listen)$('hideT').onchange=e=>{hideText=e.target.checked;store.set('cofeiboo-hide',hideText)};$('pqs').onclick=startPQuiz;return}
+  if(pq.n>=pq.items.length){const t=pq.items.length;
+    if(!pq.done){pq.done=true;store.set('cofeiboo-pc',store.get('cofeiboo-pc',0)+pq.score);stats()}
+    el.innerHTML=`<div class="icard" style="text-align:center"><h2 style="margin:0">Kết quả Part ${p.id}</h2><div class="big">${pq.score}/${t}</div><p>${pq.score/t>=.8?'Rất tốt! Giữ phong độ nhé.':pq.score/t>=.6?'Khá ổn — xem lại phần Bẫy thường gặp rồi làm lại.':'Đọc lại Mẹo và Bẫy của Part này, lượt sau sẽ tốt hơn.'}</p><div class="row"><button class="btn red" id="pqs">Làm lại</button></div></div>`;$('pqs').onclick=startPQuiz;return}
+  const {s,q}=pq.items[pq.n],ans=pq.ans,hideOpts=listen&&hideText&&(p.id<=2)&&ans==null,hideCtx=listen&&hideText&&s.audio&&ans==null&&p.id>=3;
+  const optSay=q.o.map((t,i)=>'ABCD'[i]+'. '+t).join('. ');
+  const say=p.id===1?optSay:p.id===2?q.q+'. '+optSay:s.audio?clean(s.audio):'';
+  el.innerHTML=`<div class="bar"><i style="width:${pq.n*100/pq.items.length}%"></i></div><div class="count">Câu ${pq.n+1}/${pq.items.length} · Đúng: ${pq.score}</div>
+  <div class="icard" style="padding-top:56px"><span class="tag">Part ${p.id} · ${esc(p.name)}</span>
+  ${say?`<div class="row" style="justify-content:start;margin-bottom:12px"><button class="btn" data-say="${esc(say)}">🔊 Nghe</button></div>`:''}
+  ${s.ctx?`<div class="ctx">${esc(s.ctx)}</div>`:''}
+  ${s.audio&&p.id>=3?`<div class="ctx${hideCtx?' hid':''}">${esc(s.audio)}</div>`:''}
+  ${p.id===2&&hideOpts?'<p class="q">(Nghe câu hỏi và 3 câu trả lời)</p>':`<p class="q">${esc(q.q).replace(/_{3}(\(\d\))?/,m=>'<u>&nbsp;&nbsp;'+m.replace(/_/g,'')+'&nbsp;&nbsp;</u>')}</p>`}
+  <div class="opts">${q.o.map((t,i)=>`<button class="opt${ans!=null?(i===q.a?' right':i===ans?' wrong':''):''}" data-i="${i}" ${ans!=null?'disabled':''}>(${'ABCD'[i]})${hideOpts?'':' '+esc(t)}</button>`).join('')}</div>
+  ${ans!=null?`<div class="exp${ans===q.a?'':' bad'}"><b>${ans===q.a?'Chính xác!':'Chưa đúng — đáp án là ('+'ABCD'[q.a]+').'}</b><br>${esc(q.e)}</div><div class="row" style="justify-content:end;margin-top:14px"><button class="btn red" id="pqn">${pq.n===pq.items.length-1?'Xem kết quả':'Câu tiếp →'}</button></div>`:''}</div>`;
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;pq.ans=+b.dataset.i;if(pq.ans===q.a)pq.score++;renderPQuiz()});
+  if(ans!=null){$('pqn').onclick=()=>{pq.n++;pq.ans=null;renderPQuiz()};$('pqn').focus()}
+}
 
 $('fcBox').innerHTML='<div class="empty">Đang tải 2.101 từ vựng…</div>';
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   GROUPS=d.groups;V=d.words.map((a,i)=>({i,w:a[0],boi:a[1],p:a[2],vi:a[3],syn:a[4],t:a[5],ipa:a[6],ex:a[7],use:a[8],g:a[9]}));
   if(group!=='Tất cả'&&!GROUPS.includes(group))group='Tất cả';
-  order=V.map(v=>v.i);chips();stats();renderFC();show('the');
-}).catch(()=>{$('fcBox').innerHTML='<div class="empty"><h2>Không tải được danh sách từ</h2><p>Tải lại trang hoặc kiểm tra kết nối mạng.</p></div>'});
+  order=V.map(v=>v.i);chips();stats();renderFC();show('the');loadParts();
+}).catch(()=>{loadParts();$('fcBox').innerHTML='<div class="empty"><h2>Không tải được danh sách từ</h2><p>Tải lại trang hoặc kiểm tra kết nối mạng.</p></div>'});
 show('the');
 }
 </script>

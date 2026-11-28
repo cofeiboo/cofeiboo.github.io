@@ -322,7 +322,7 @@ $('kSearch').addEventListener('input',()=>{kLimit=200;renderKnown()});
 $('kMore').onclick=()=>{kLimit+=200;renderKnown()};
 $('kBody').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;known.delete(b.dataset.u);saveKnown();renderFC();renderList()});
 $('kReview').onclick=()=>{$('mode').value='known';store.set('cofeiboo-mode','known');idx=0;flipped=false;renderFC();show('the')};
-const VIEWS=['the','ngu-phap','viet','danh-sach','da-thuoc'];
+const VIEWS=['the','viet','danh-sach','da-thuoc'];
 function show(v){if(!VIEWS.includes(v))v='the';view=v;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
@@ -345,7 +345,7 @@ let PARTS=[],pid=store.get('cofeiboo-part',1),ptab=store.get('cofeiboo-ptab','to
 const PT=[['tong-quan','Tổng quan & mẹo'],['tu','Từ & cụm hay gặp'],['cau-truc','Cấu trúc'],['bay','Bẫy thường gặp'],['luyen','Luyện tập']];
 const LINK={1:['Part 1 – Mô tả tranh',''],2:['Part 2 – Hỏi đáp',''],3:['Part 3 – Hội thoại',''],4:['Part 4 – Bài nói',''],5:['Part 5 – Ngữ pháp',''],6:['Part 6 – Đoạn văn',''],7:['Part 7 – Đọc hiểu','']};
 const curP=()=>PARTS.find(p=>p.id===pid)||PARTS[0];
-function loadParts(){fetch('parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PARTS=d;setArea(area)}).catch(()=>{$('pbody').innerHTML='<div class="empty">Không tải được nội dung Part. Tải lại trang nhé.</div>';setArea(area)})}
+function loadParts(){fetch('parts.json?v=7').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PARTS=d;setArea(area)}).catch(()=>{$('pbody').innerHTML='<div class="empty">Không tải được nội dung Part. Tải lại trang nhé.</div>';setArea(area)})}
 function renderPart(){
   if(!PARTS.length)return;
   $('parts').innerHTML=PARTS.map(p=>`<button class="pc" aria-pressed="${p.id===pid}" data-p="${p.id}"><b>Part ${p.id}</b><span>${esc(p.name)}</span><small>${p.n} câu · ${p.sec}</small></button>`).join('');
@@ -392,11 +392,11 @@ function renderPQuiz(){
 }
 
 $('fcBox').innerHTML='<div class="empty">Đang tải 2.101 từ vựng…</div>';
-fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('words.json?v=7').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   GROUPS=d.groups;V=d.words.map((a,i)=>({i,w:a[0],boi:a[1],p:a[2],vi:a[3],syn:a[4],t:a[5],ipa:a[6],ex:a[7],use:a[8],g:a[9]}));
   if(group!=='Tất cả'&&!GROUPS.includes(group))group='Tất cả';
   order=V.map(v=>v.i);chips();stats();renderFC();show('the');loadParts();
-}).catch(()=>{loadParts();$('fcBox').innerHTML='<div class="empty"><h2>Không tải được danh sách từ</h2><p>Tải lại trang hoặc kiểm tra kết nối mạng.</p></div>'});
+}).catch(err=>{console.error('CofeiBoo load error',err);loadParts();$('fcBox').innerHTML='<div class="empty"><h2>Không tải được danh sách từ</h2><p>Tải lại trang hoặc kiểm tra kết nối mạng.</p></div>'});
 show('the');
 }
 </script>

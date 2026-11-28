@@ -343,7 +343,7 @@ document.querySelector('.areas').addEventListener('click',e=>{const b=e.target.c
 /* ===== Parts ===== */
 let PARTS=[],pid=store.get('cofeiboo-part',1),ptab=store.get('cofeiboo-ptab','tong-quan'),pq=null,hideText=store.get('cofeiboo-hide',false);
 const PT=[['tong-quan','Tổng quan & mẹo'],['tu','Từ & cụm hay gặp'],['cau-truc','Cấu trúc'],['bay','Bẫy thường gặp'],['luyen','Luyện tập']];
-const LINK={1:['Part 1 – Mô tả tranh',''],5:['Part 5 – Ngữ pháp',''],6:['Công việc & Văn phòng','Email & Văn bản (Part 6–7)'],7:['Công việc & Văn phòng','Email & Văn bản (Part 6–7)']};
+const LINK={1:['Part 1 – Mô tả tranh',''],2:['Part 2 – Hỏi đáp',''],3:['Part 3 – Hội thoại',''],4:['Part 4 – Bài nói',''],5:['Part 5 – Ngữ pháp',''],6:['Part 6 – Đoạn văn',''],7:['Part 7 – Đọc hiểu','']};
 const curP=()=>PARTS.find(p=>p.id===pid)||PARTS[0];
 function loadParts(){fetch('parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PARTS=d;setArea(area)}).catch(()=>{$('pbody').innerHTML='<div class="empty">Không tải được nội dung Part. Tải lại trang nhé.</div>';setArea(area)})}
 function renderPart(){
@@ -361,7 +361,7 @@ function renderPBody(){
   const p=curP(),el=$('pbody');
   const src='<p class="src">Tổng hợp từ các dạng câu hỏi lặp lại trong đề thi thật và sách luyện đề ETS những năm gần đây (2024–2026). Câu ví dụ và bài luyện do CofeiBoo tự soạn theo đúng dạng, không chép nguyên văn đề.</p>';
   if(ptab==='tong-quan'){el.innerHTML=`<div class="plain"><h2>Part ${p.id} – ${esc(p.name)}</h2><div class="kpis"><span>${p.sec}</span><span>${p.n} câu</span><span>${p.sets.reduce((a,s)=>a+s.qs.length,0)} câu luyện tập</span></div><p>${esc(p.desc)}</p><h3>Mẹo làm bài</h3><ol>${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${src}</div>`;return}
-  if(ptab==='tu'){const L=LINK[p.id];el.innerHTML=`${L?`<div class="row"><button class="btn red" data-go="1">Học bằng thẻ: ${esc(L[1]||L[0])}</button></div>`:''}<div class="vgrid">${p.vocab.map(([en,vi])=>{const say=en.split('→')[0].split('↔')[0].trim();return `<div class="vi2"><button class="spk" data-say="${esc(say)}" aria-label="Nghe ${esc(say)}">🔊</button><b>${esc(en)}</b><span>${esc(vi)}</span></div>`}).join('')}</div>`;return}
+  if(ptab==='tu'){const L=LINK[p.id];el.innerHTML=`${L?`<div class="row"><button class="btn red" data-go="1">Học bằng thẻ: ${esc(L[1]||L[0])} · ${V.filter(v=>v.g===L[0]).length} từ</button></div>`:''}<div class="vgrid">${p.vocab.map(([en,vi])=>{const say=en.split('→')[0].split('↔')[0].trim();return `<div class="vi2"><button class="spk" data-say="${esc(say)}" aria-label="Nghe ${esc(say)}">🔊</button><b>${esc(en)}</b><span>${esc(vi)}</span></div>`}).join('')}</div>`;return}
   if(ptab==='cau-truc'){el.innerHTML=`<div class="cards">${p.structures.map(([a,b,c])=>`<div class="cd"><h3>${esc(a)}</h3><p>${esc(b)}</p>${c?`<p class="eg">${esc(c)}</p>`:''}</div>`).join('')}</div>`;return}
   if(ptab==='bay'){el.innerHTML=`<div class="cards">${p.traps.map(([a,b,c],i)=>`<div class="cd trap"><h3>Bẫy ${i+1}: ${esc(a)}</h3><p>${esc(b)}</p>${c?`<p class="eg">${esc(c)}</p>`:''}</div>`).join('')}</div>`;return}
   renderPQuiz();

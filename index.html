@@ -90,7 +90,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 .face.back{align-content:start;overflow:auto;padding-top:70px}
 .kb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}.kb .tr{height:10px;background:var(--chip);border-radius:9px;overflow:hidden}.kb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn))}.kb span:last-child{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
 .unk{min-height:36px;padding:4px 12px;font-size:14px}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .area{display:grid;gap:2px;text-align:left;border:2px solid transparent;border-radius:14px;padding:14px 18px;background:var(--card);cursor:pointer;box-shadow:0 3px 0 var(--shadow)}
 .area b{font:800 clamp(20px,3vw,26px)/1.1 "Baloo 2",sans-serif;color:var(--blue)}.area small{color:var(--soft);font-size:14px}
 .area[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--grn) 12%,var(--card))}.area[aria-pressed=true] b{color:var(--grn)}
@@ -124,6 +124,18 @@ html[data-style=nang] body{background:linear-gradient(180deg,rgba(30,60,120,.05)
 html[data-style=nang] .wrap{background:color-mix(in srgb,#fff7ec 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:6px solid #e07a3a;margin-bottom:60px}
 html[data-style=nang] .stat b{color:#b5482c}
 @media(prefers-color-scheme:dark){html[data-style=nang]:not([data-theme=light]){--bg:#2a1c12;--card:#3a281a;--ink:#fbeedd;--soft:#d9b894;--chip:#4a3220;--line:#6b4a30}html[data-style=nang]:not([data-theme=light]) .wrap{background:color-mix(in srgb,#2a1c12 85%,transparent)}}
+#gnav{gap:6px}#gnav .chip{min-height:38px;padding:6px 12px;font-size:14px}#gnav .sep{flex-basis:100%;height:0}
+.gl{font-size:12px;font-weight:700;color:var(--soft);align-self:center;margin-right:2px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.gh small{color:var(--soft);font-size:15px}
+.fpill{display:inline-block;background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue);font-weight:700;border-radius:8px;padding:4px 10px;margin:4px 6px 4px 0;font-family:ui-monospace,Consolas,monospace;font-size:14.5px}
+.gt{width:100%;border-collapse:collapse;margin:10px 0}.gt th,.gt td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.gt th{background:var(--chip)}
+.ul2{list-style:none;padding:0;margin:8px 0}.ul2 li{padding:10px 0;border-bottom:1px dashed var(--line)}.ul2 li:last-child{border:0}
+.ex2{display:flex;gap:8px;align-items:center;font-style:italic;margin-top:4px}.ex2 .spk{width:34px;height:34px;grid-row:auto;flex:none}
+.sig{background:color-mix(in srgb,var(--grn) 10%,var(--card));border-radius:10px;padding:10px 12px;margin-top:10px}
+.gnote{background:color-mix(in srgb,var(--gold,#f2b84b) 18%,var(--card));border-radius:10px;padding:10px 12px;margin-top:10px}
+.hot{background:#f2b84b;color:#3a2200;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:4px}
+.ok2{color:var(--ok);font-weight:700}.bad2{color:var(--red);font-weight:700}
+@media(max-width:700px){.areas{grid-template-columns:1fr}}
 .note{font-size:14px;color:var(--soft);text-align:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.flip,.bar i{transition:none}}
@@ -146,7 +158,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <nav class="areas" aria-label="Khu vực học">
     <button class="area" data-a="tu-vung"><b>Từ vựng</b><small>2.101 từ · thẻ · viết · đã thuộc</small></button>
     <button class="area" data-a="part"><b>Luyện Part 1–7</b><small>từ hay gặp · cấu trúc · bẫy · luyện tập</small></button>
+    <button class="area" data-a="ngu-phap"><b>Ngữ pháp</b><small>12 thì · bẫy TOEIC · bài tập</small></button>
   </nav>
+  <div id="A-ngu-phap" hidden>
+    <div class="chips" id="gnav" aria-label="Chủ điểm ngữ pháp"></div>
+    <section id="gbody" class="stage"></section>
+  </div>
   <div id="A-part" hidden>
     <div class="parts" id="parts"></div>
     <div class="tabs" id="ptabs"></div>
@@ -359,11 +376,62 @@ document.querySelector('.styles').addEventListener('click',e=>{const b=e.target.
 setStyle(store.get('cofeiboo-style','kinh'));
 /* ===== Areas ===== */
 let area=store.get('cofeiboo-area','tu-vung');
-function setArea(a){area=a==='part'?'part':'tu-vung';store.set('cofeiboo-area',area);
+function setArea(a){area=['part','ngu-phap'].includes(a)?a:'tu-vung';store.set('cofeiboo-area',area);
   document.querySelectorAll('.area').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
-  $('A-part').hidden=area!=='part';$('A-tu-vung').hidden=area==='part';if(area==='part')renderPart()}
+  $('A-part').hidden=area!=='part';$('A-ngu-phap').hidden=area!=='ngu-phap';$('A-tu-vung').hidden=area!=='tu-vung';if(area==='part')renderPart();if(area==='ngu-phap')renderGrammar()}
 document.querySelector('.areas').addEventListener('click',e=>{const b=e.target.closest('.area');if(b)setArea(b.dataset.a)});
 
+/* ===== Grammar ===== */
+let GR=null,gsel=store.get('cofeiboo-gsel','tong-quan'),gq=null;
+const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+const plain=x=>x.replace(/\*/g,'');
+fetch('grammar.json?v=1').then(r=>r.json()).then(d=>{GR=d;if(area==='ngu-phap')renderGrammar()}).catch(()=>{});
+function renderGrammar(){
+  if(!GR){$('gbody').innerHTML='<div class="empty">Đang tải ngữ pháp…</div>';return}
+  const grp=g=>GR.tenses.filter(t=>t.grp===g).map(t=>`<button class="chip" aria-pressed="${gsel===t.id}" data-g="${t.id}">${esc(t.vi)}${t.hot?' ★':''}</button>`).join('');
+  $('gnav').innerHTML=`<button class="chip" aria-pressed="${gsel==='tong-quan'}" data-g="tong-quan">Tổng quan 12 thì</button><button class="chip" aria-pressed="${gsel==='bay'}" data-g="bay">Phân biệt & bẫy TOEIC</button><button class="chip" aria-pressed="${gsel==='bai-tap'}" data-g="bai-tap">Bài tập 15 câu</button><span class="sep"></span>
+  <span class="gl">Hiện tại</span>${grp('Hiện tại')}<span class="sep"></span><span class="gl">Quá khứ</span>${grp('Quá khứ')}<span class="sep"></span><span class="gl">Tương lai</span>${grp('Tương lai')}`;
+  const el=$('gbody'),O=GR.overview,X=GR.traps;
+  const say=x=>`<button class="spk" data-say="${esc(plain(x))}" aria-label="Nghe câu ví dụ">🔊</button>`;
+  if(gsel==='tong-quan'){el.innerHTML=`<div class="plain"><h2>Tổng quan 12 thì</h2><p>${md(O.intro)}</p>
+    <table class="gt"><tr><th>Dạng</th><th>Ý nghĩa cốt lõi</th><th>Khung công thức</th></tr>${O.forms.map(r=>`<tr><td><b>${md(r[0])}</b></td><td>${md(r[1])}</td><td><span class="fpill">${esc(r[2])}</span></td></tr>`).join('')}</table>
+    <h3>Bảng tóm tắt nhanh</h3><div class="scroll"><table class="gt"><tr><th>#</th><th>Thì</th><th>Khẳng định</th><th>Dấu hiệu chính</th></tr>${GR.tenses.filter(t=>t.id!=='bgt').map((t,i)=>`<tr><td>${i+1}</td><td><a href="#" data-g="${t.id}">${esc(t.vi)}</a>${t.hot?'<span class="hot">hay ra</span>':''}</td><td><span class="fpill">${esc(t.short)}</span></td><td>${md(t.signs.split(',').slice(0,5).join(','))}</td></tr>`).join('')}</table></div>
+    <div class="gnote"><b>Mẹo nhớ:</b> ${md(O.tip)}</div><p class="src">Nội dung từ tài liệu “Ôn tập 12 thì tiếng Anh (định hướng TOEIC)” của bạn.</p></div>`;return}
+  if(gsel==='bay'){el.innerHTML=`<div class="plain"><h2>Phân biệt thì dễ nhầm & bẫy TOEIC</h2>
+    <h3>Các cặp hay nhầm</h3><div class="cards">${X.pairs.map(p=>`<div class="cd"><h3>${esc(p[0])}</h3><p>${md(p[1])}</p><div class="ex2">${say(p[2])}<span>${md(p[2])}</span></div></div>`).join('')}</div>
+    <h3>Since vs For</h3><ul>${X.sincefor.map(x=>`<li>${md(x)}</li>`).join('')}</ul>
+    <h3>Bẫy số 1: mệnh đề thời gian / điều kiện</h3><div class="cd trap"><p>${md(X.clause.text)}</p>${X.clause.ok.map(x=>`<p><span class="ok2">✓</span> <i>${md(x)}</i></p>`).join('')}${X.clause.bad.map(x=>`<p><span class="bad2">✗</span> <i>${md(x)}</i></p>`).join('')}</div>
+    <h3>By the time</h3><table class="gt"><tr><th>Cấu trúc</th><th>Mệnh đề chính</th></tr>${X.bythetime.map(r=>`<tr><td>${md(r[0])}</td><td>${md(r[1])}</td></tr>`).join('')}</table>
+    <h3>Cách làm nhanh câu chia thì Part 5</h3><ol>${X.steps.map(x=>`<li>${md(x)}</li>`).join('')}</ol></div>`;return}
+  if(gsel==='bai-tap'){renderGQuiz();return}
+  const t=GR.tenses.find(x=>x.id===gsel)||GR.tenses[0],nq=GR.quiz.filter(q=>q.t===t.id).length;
+  el.innerHTML=`<div class="plain"><div class="gh"><h2>${esc(t.vi)}</h2><small>${esc(t.en)}</small>${t.hot?'<span class="hot">hay ra TOEIC</span>':''}</div>
+    ${t.table?`<table class="gt">${t.table.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>`:`<div>${t.form.map(f=>`<span class="fpill">${esc(f)}</span>`).join('')}</div>`}
+    <h3>Cách dùng</h3><ul class="ul2">${t.uses.map(u=>`<li>${u[0]?md(u[0]):''}<div class="ex2">${say(u[1])}<span>${md(u[1])}</span></div></li>`).join('')}</ul>
+    <div class="sig"><b>Dấu hiệu nhận biết:</b> ${md(t.signs)}</div>
+    ${t.notes.map(n=>`<div class="gnote">${md(n)}</div>`).join('')}
+    ${nq?`<div class="row" style="justify-content:start;margin-top:14px"><button class="btn red" data-gq="${t.id}">Luyện ${nq} câu về thì này</button></div>`:''}</div>`;
+}
+$('gnav').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gsel=b.dataset.g;store.set('cofeiboo-gsel',gsel);gq=null;renderGrammar()});
+$('gbody').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}
+  const g=e.target.closest('[data-g]');if(g){e.preventDefault();gsel=g.dataset.g;store.set('cofeiboo-gsel',gsel);gq=null;renderGrammar();window.scrollTo({top:0,behavior:'smooth'});return}
+  const q=e.target.closest('[data-gq]');if(q){gsel='bai-tap';startGQuiz(q.dataset.gq)}});
+function startGQuiz(f){const items=GR.quiz.filter(q=>!f||q.t===f);gq={items,n:0,score:0,ans:null,wrong:[],done:false,f};renderGrammar()}
+function renderGQuiz(){
+  const el=$('gbody');
+  if(!gq){const b=store.get('cofeiboo-gbest',null);el.innerHTML=`<div class="plain"><h2>Bài tập 15 câu (kiểu Part 5)</h2><p>Làm hết 15 câu, mỗi câu có giải thích ngay sau khi chọn. Mục tiêu: mỗi câu dưới 20 giây.</p>${b!=null?`<p class="hint">Điểm cao nhất của bạn: <b>${b}/15</b></p>`:''}<div class="row" style="justify-content:start;margin-top:14px"><button class="btn red" id="gqs">Bắt đầu</button></div></div>`;$('gqs').onclick=()=>startGQuiz('');return}
+  const N=gq.items.length;
+  if(gq.n>=N){if(!gq.done){gq.done=true;if(!gq.f){const b=store.get('cofeiboo-gbest',null);if(b==null||gq.score>b)store.set('cofeiboo-gbest',gq.score)}store.set('cofeiboo-pc',store.get('cofeiboo-pc',0)+gq.score);stats()}
+    const ws=[...new Set(gq.wrong)].map(id=>GR.tenses.find(t=>t.id===id)).filter(Boolean);
+    el.innerHTML=`<div class="icard" style="text-align:center"><h2 style="margin:0">Kết quả</h2><div class="big">${gq.score}/${N}</div><p>${!gq.f&&gq.score>=13?'13–15 câu đúng: bạn đã vững thì cho mục tiêu 600+!':gq.score===N?'Tuyệt vời!':'Sai câu nào thì ôn lại đúng thì đó nhé.'}</p>${ws.length?`<p>Nên ôn lại: ${ws.map(t=>`<button class="chip" data-g="${t.id}">${esc(t.vi)}</button>`).join(' ')}</p>`:''}<div class="row"><button class="btn red" id="gqs">Làm lại</button></div></div>`;$('gqs').onclick=()=>startGQuiz(gq.f);return}
+  const q=gq.items[gq.n],ans=gq.ans,tn=GR.tenses.find(t=>t.id===q.t);
+  el.innerHTML=`<div class="bar"><i style="width:${gq.n*100/N}%"></i></div><div class="count">Câu ${gq.n+1}/${N} · Đúng: ${gq.score}</div>
+  <div class="icard" style="padding-top:56px"><span class="tag">Chia thì · Part 5</span><p class="q">${esc(q.q).replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p>
+  <div class="opts">${q.o.map((t,i)=>`<button class="opt${ans!=null?(i===q.a?' right':i===ans?' wrong':''):''}" data-i="${i}" ${ans!=null?'disabled':''}>(${'ABCD'[i]}) ${esc(t)}</button>`).join('')}</div>
+  ${ans!=null?`<div class="exp${ans===q.a?'':' bad'}"><b>${ans===q.a?'Chính xác!':'Chưa đúng — đáp án là ('+'ABCD'[q.a]+') '+esc(q.o[q.a])+'.'}</b><br>${esc(q.e)}${tn?` · <a href="#" data-g="${tn.id}">Xem lại ${esc(tn.vi)}</a>`:''}</div><div class="row" style="justify-content:end;margin-top:14px"><button class="btn red" id="gqn">${gq.n===N-1?'Xem kết quả':'Câu tiếp →'}</button></div>`:''}</div>`;
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;gq.ans=+b.dataset.i;if(gq.ans===q.a)gq.score++;else gq.wrong.push(q.t);renderGQuiz()});
+  if(ans!=null){$('gqn').onclick=()=>{gq.n++;gq.ans=null;renderGQuiz()};$('gqn').focus()}
+}
 /* ===== Parts ===== */
 let PARTS=[],pid=store.get('cofeiboo-part',1),ptab=store.get('cofeiboo-ptab','tong-quan'),pq=null,hideText=store.get('cofeiboo-hide',false);
 const PT=[['tong-quan','Tổng quan & mẹo'],['tu','Từ & cụm hay gặp'],['cau-truc','Cấu trúc'],['bay','Bẫy thường gặp'],['luyen','Luyện tập']];

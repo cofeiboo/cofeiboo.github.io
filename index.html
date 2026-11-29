@@ -109,6 +109,19 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 .ctx.hid{color:transparent;text-shadow:0 0 9px color-mix(in srgb,var(--ink) 45%,transparent);user-select:none}
 .src{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:600px){.areas{grid-template-columns:1fr}}
+.styles{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:13px;text-shadow:none}.styles span{color:#eaf4ff;font-weight:600}
+.styles button{min-height:34px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:600;backdrop-filter:blur(6px)}
+.styles button[aria-pressed=true]{background:#fff;color:#123a6e}
+html[data-style=kinh] body{background:linear-gradient(180deg,rgba(6,28,60,.15),rgba(6,28,60,.5)),url(kinh.jpg) center 30%/cover fixed}
+html[data-style=kinh] header,html[data-style=nang] header{background:none;min-height:0}
+html[data-style=kinh] header::after,html[data-style=nang] header::after,html[data-style=kinh] footer,html[data-style=nang] footer{display:none}
+html[data-style=kinh] .wrap{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.8);margin-bottom:60px}
+html[data-style=kinh] .area,html[data-style=kinh] .icard,html[data-style=kinh] .face,html[data-style=kinh] .plain,html[data-style=kinh] .cd,html[data-style=kinh] .vi2,html[data-style=kinh] .tablebox,html[data-style=kinh] .pc{box-shadow:0 8px 24px -12px rgba(6,28,60,.35)}
+html[data-style=nang]{--blue:#b5482c;--grn:#c97a12;--sea:#c4553a;--line:#efc9a6;--chip:#f8e2c4;--bg:#fff7ec;--soft:#7b5a3e}
+html[data-style=nang] body{background:linear-gradient(180deg,rgba(30,60,120,.05),rgba(60,30,0,.3)),url(nang.jpg) center bottom/cover fixed}
+html[data-style=nang] .wrap{background:color-mix(in srgb,#fff7ec 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:6px solid #e07a3a;margin-bottom:60px}
+html[data-style=nang] .stat b{color:#b5482c}
+@media(prefers-color-scheme:dark){html[data-style=nang]:not([data-theme=light]){--bg:#2a1c12;--card:#3a281a;--ink:#fbeedd;--soft:#d9b894;--chip:#4a3220;--line:#6b4a30}html[data-style=nang]:not([data-theme=light]) .wrap{background:color-mix(in srgb,#2a1c12 85%,transparent)}}
 .note{font-size:14px;color:var(--soft);text-align:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.flip,.bar i{transition:none}}
@@ -119,7 +132,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </head>
 <body>
 <header class="band">
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h36v14a16 16 0 0 1-16 16h-4A16 16 0 0 1 10 40z" fill="#fff"/><path d="M46 30h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="5"/><path d="M10 26h36v6H10z" fill="#bfe8cf"/><path d="M30 20c-8-2-10-10-6-16 8 2 10 9 6 16z" fill="#22c55e"/><path d="M30 20c2-6 6-9 12-10-1 7-5 10-12 10z" fill="#4ade80"/><circle cx="22" cy="40" r="2.6" fill="#1d4ed8"/><circle cx="34" cy="40" r="2.6" fill="#1d4ed8"/><path d="M25 46q3 3 6 0" stroke="#1d4ed8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><h1>CofeiBoo</h1><p>Ôn TOEIC mỗi ngày một ít — từ vựng, ngữ pháp Part 5, mục tiêu 600+.</p></div></div>
+  <div><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h36v14a16 16 0 0 1-16 16h-4A16 16 0 0 1 10 40z" fill="#fff"/><path d="M46 30h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="5"/><path d="M10 26h36v6H10z" fill="#bfe8cf"/><path d="M30 20c-8-2-10-10-6-16 8 2 10 9 6 16z" fill="#22c55e"/><path d="M30 20c2-6 6-9 12-10-1 7-5 10-12 10z" fill="#4ade80"/><circle cx="22" cy="40" r="2.6" fill="#1d4ed8"/><circle cx="34" cy="40" r="2.6" fill="#1d4ed8"/><path d="M25 46q3 3 6 0" stroke="#1d4ed8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><h1>CofeiBoo</h1><p>Ôn TOEIC mỗi ngày một ít — từ vựng, ngữ pháp Part 5, mục tiêu 600+.</p></div></div><div class="styles" role="group" aria-label="Giao diện"><span>Giao diện:</span><button data-s="kinh">Kính mờ</button><button data-s="nang">Nắng chiều</button><button data-s="troi">Trời &amp; biển</button></div></div>
   <div class="stats">
     <div class="stat"><b id="sKnown">0</b><span>từ đã thuộc</span></div>
     <div class="stat"><b id="sBest">0</b><span>câu luyện Part đúng</span></div>
@@ -336,6 +349,10 @@ document.addEventListener('keydown',e=>{if(area!=='tu-vung'||view!=='the'||/INPU
   if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key.toLowerCase()==='k')toggleKnown()});
 
 
+/* ===== Style ===== */
+function setStyle(x){x=['kinh','nang','troi'].includes(x)?x:'kinh';document.documentElement.dataset.style=x;store.set('cofeiboo-style',x);document.querySelectorAll('.styles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===x))}
+document.querySelector('.styles').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setStyle(b.dataset.s)});
+setStyle(store.get('cofeiboo-style','kinh'));
 /* ===== Areas ===== */
 let area=store.get('cofeiboo-area','tu-vung');
 function setArea(a){area=a==='part'?'part':'tu-vung';store.set('cofeiboo-area',area);
